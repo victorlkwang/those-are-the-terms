@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Those Are the Terms — Department of Public Happiness</title>
+  <meta name="description" content="An interactive game about authority, responsibility, and the cost of a perfect society.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Shared SVG: the original Concord municipal seal ===== -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="seal-text-path" d="M 100,100 m -77,0 a 77,77 0 1,1 154,0 a 77,77 0 1,1 -154,0" />
+      <symbol id="seal" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="3" />
+        <circle cx="100" cy="100" r="89" fill="none" stroke="currentColor" stroke-width="1" />
+        <text class="seal-ring-text" fill="currentColor">
+          <textPath href="#seal-text-path" textLength="478" lengthAdjust="spacing">CONCORD MUNICIPAL GOVERNMENT • DEPARTMENT OF PUBLIC HAPPINESS •</textPath>
+        </text>
+        <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="2" />
+        <!-- Rising sun -->
+        <path d="M 66,112 A 34,34 0 0 1 134,112 Z" fill="currentColor" opacity="0.9" />
+        <g stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+          <line x1="100" y1="58" x2="100" y2="70" />
+          <line x1="76" y1="66" x2="82" y2="76" />
+          <line x1="124" y1="66" x2="118" y2="76" />
+          <line x1="58" y1="84" x2="68" y2="89" />
+          <line x1="142" y1="84" x2="132" y2="89" />
+        </g>
+        <!-- City foundations -->
+        <rect x="56" y="116" width="88" height="4" fill="currentColor" />
+        <rect x="62" y="124" width="76" height="4" fill="currentColor" />
+        <rect x="68" y="132" width="64" height="4" fill="currentColor" />
+        <!-- Something small beneath the foundations -->
+        <rect x="97" y="142" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="app">
+
+    <!-- ===== SCREEN: TITLE ===== -->
+    <section id="screen-title" class="screen screen--title" aria-labelledby="title-heading">
+      <div class="title-card">
+        <svg class="seal seal--title" aria-hidden="true" focusable="false"><use href="#seal" /></svg>
+        <p class="eyebrow">Concord Municipal Government</p>
+        <h1 id="title-heading" class="title-main" tabindex="-1">
+          <span>Those are</span>
+          <span>the terms.</span>
+        </h1>
+        <p class="title-dept">Department of Public Happiness</p>
+        <p class="title-tagline">A perfect society. An imperfect job. Your signature is required.</p>
+        <hr class="rule">
+        <p class="terminal-label"><span class="cursor-block" aria-hidden="true"></span>Employee recruitment terminal</p>
+        <button type="button" id="btn-begin" class="btn btn--primary btn--large">Begin your shift</button>
+        <p class="title-sub">An interactive game about authority, responsibility, and the cost of a perfect society.</p>
+      </div>
+      <footer class="title-footer">
+        An original educational project inspired by ethical questions in literature, social movements, and political philosophy.
+      </footer>
+    </section>
+
+    <!-- ===== SCREEN: ORIENTATION ===== -->
+    <section id="screen-orientation" class="screen screen--orientation" aria-labelledby="orientation-heading" hidden>
+      <article class="paper orientation-doc">
+        <header class="doc-letterhead">
+          <svg class="seal seal--letterhead" aria-hidden="true" focusable="false"><use href="#seal" /></svg>
+          <div>
+            <p class="doc-letterhead__gov">Concord Municipal Government</p>
+            <p class="doc-letterhead__dept">Department of Public Happiness · Personnel Office</p>
+          </div>
+          <p class="doc-id">Form DPH-HR-017</p>
+        </header>
+        <h1 id="orientation-heading" class="doc-title" tabindex="-1">Welcome to the Department of Public Happiness</h1>
+        <dl class="meta-grid meta-grid--compact">
+          <div><dt>Employee identification</dt><dd>017</dd></div>
+          <div><dt>Position</dt><dd>Junior Administrative Officer</dd></div>
+        </dl>
+        <div class="doc-body">
+          <p>Congratulations on your appointment.</p>
+          <p>Concord is one of the happiest and most successful cities in the world. Our prosperity depends on order, productivity, cooperation, and the responsible administration of public resources.</p>
+          <p>Your job is simple:</p>
+          <p class="doc-emphasis">Review each case. Follow departmental regulations. Protect public happiness.</p>
+          <p>Correctly processed cases may qualify you for additional compensation.</p>
+          <p>Remember: individual concerns must be considered in relation to the welfare of the city.</p>
+          <p class="doc-emphasis">Your signature matters.</p>
+        </div>
+        <hr class="rule rule--ink">
+        <h2 class="section-label">Departmental regulations</h2>
+        <ol class="regulations" id="orientation-regulations"></ol>
+        <div class="doc-actions">
+          <button type="button" id="btn-acknowledge" class="btn btn--primary btn--large">Acknowledge and begin</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== SCREEN: RESTRICTED ACCESS TRANSITION (before Case 05) ===== -->
+    <section id="screen-restricted" class="screen screen--restricted" aria-labelledby="restricted-heading" hidden>
+      <div class="restricted-card">
+        <p class="restricted-card__label">Access level elevated</p>
+        <h1 id="restricted-heading" tabindex="-1">Restricted file 000</h1>
+        <hr class="rule rule--red">
+        <p>A case has been forwarded to your desk from outside your usual clearance.</p>
+        <p>Its contents may not be copied, discussed, or removed from this terminal.</p>
+        <button type="button" id="btn-open-restricted" class="btn btn--danger btn--large">Open restricted file</button>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN: MAIN GAME (case processing) ===== -->
+    <section id="screen-game" class="screen screen--game" aria-labelledby="case-heading" hidden>
+      <p class="restricted-band" id="restricted-band" hidden>Restricted session · Clearance level 4 · Do not copy</p>
+
+      <header class="gov-header">
+        <div class="gov-header__brand">
+          <svg class="seal seal--small" aria-hidden="true" focusable="false"><use href="#seal" /></svg>
+          <div>
+            <p class="gov-header__dept">Concord <span aria-hidden="true">|</span> Department of Public Happiness</p>
+            <p class="gov-header__meta">Employee 017 · Junior Administrative Officer</p>
+          </div>
+        </div>
+        <div class="gov-header__progress">
+          <p id="case-counter" class="case-counter">Case 01 / 06</p>
+          <ol class="progress-ticks" id="progress-ticks" aria-hidden="true"></ol>
+        </div>
+        <button type="button" id="btn-restart-game" class="btn btn--ghost btn--small">Restart shift</button>
+      </header>
+
+      <div class="desk">
+        <!-- Left column: terminal statistics -->
+        <aside class="sidebar" aria-label="Employee terminal">
+          <section class="panel" aria-labelledby="label-happiness">
+            <h2 class="panel__label" id="label-happiness">Official Public Happiness</h2>
+            <p class="stat-big">
+              <span id="stat-happiness">86</span><span class="stat-big__max">/100</span>
+              <span id="delta-happiness" class="delta"></span>
+            </p>
+            <div class="meter" aria-hidden="true"><div class="meter__fill" id="meter-happiness"></div></div>
+            <p class="stat-note stat-note--warn" id="happiness-note" hidden></p>
+          </section>
+
+          <section class="panel" aria-labelledby="label-credits">
+            <h2 class="panel__label" id="label-credits">Personal Credits</h2>
+            <p class="stat-mid"><span id="stat-credits">40</span> credits <span id="delta-credits" class="delta"></span></p>
+            <p class="stat-note" id="rent-note">Rent due this cycle: 35 credits</p>
+            <p class="stat-note">Evaluation: <strong id="stat-evaluation">Probationary</strong></p>
+          </section>
+
+          <section class="panel panel--records" id="panel-records" aria-labelledby="label-records" hidden>
+            <h2 class="panel__label" id="label-records">Personal Records</h2>
+            <dl class="stat-pairs">
+              <div><dt>Evidence</dt><dd><span id="stat-evidence">0</span> <span id="delta-evidence" class="delta"></span></dd></div>
+              <div><dt>Solidarity</dt><dd><span id="stat-solidarity">0</span> <span id="delta-solidarity" class="delta"></span></dd></div>
+            </dl>
+            <p class="stat-note">Evidence: records you have kept from disappearing. Solidarity: people who stand with you.</p>
+          </section>
+
+          <section class="panel panel--regs" aria-labelledby="label-regs">
+            <h2 class="panel__label" id="label-regs">Regulations</h2>
+            <ol class="regulations regulations--compact" id="sidebar-regulations"></ol>
+          </section>
+
+          <section class="panel bulletin" id="bulletin" aria-labelledby="label-bulletin">
+            <h2 class="panel__label" id="label-bulletin">Government Bulletin</h2>
+            <p id="bulletin-text" class="bulletin__text" aria-live="polite"></p>
+          </section>
+        </aside>
+
+        <!-- Right column: current case file + decisions -->
+        <div class="workspace">
+          <article class="paper case-doc" id="case-document" aria-labelledby="case-heading">
+            <div class="stamp" id="case-stamp" hidden></div>
+            <header class="case-doc__head">
+              <p class="case-doc__dept">Concord Municipal Government · Department of Public Happiness</p>
+              <div class="case-doc__titlebar">
+                <h1 id="case-heading" class="case-doc__title" tabindex="-1">Case 01</h1>
+                <span class="classified" id="case-classification"></span>
+              </div>
+            </header>
+            <dl class="meta-grid" id="case-meta"></dl>
+            <div class="case-doc__body">
+              <section class="case-doc__request" aria-labelledby="case-request-label">
+                <h2 class="section-label" id="case-request-label">Citizen request</h2>
+                <p class="case-doc__doc-title" id="case-doc-title" hidden></p>
+                <div id="case-request" class="doc-body"></div>
+              </section>
+              <aside class="memo" aria-labelledby="memo-label">
+                <p class="memo__head" id="memo-label">Internal department memo</p>
+                <p class="memo__route">From: Office of the Director · To: Employee 017</p>
+                <div id="case-memo" class="memo__body"></div>
+              </aside>
+            </div>
+          </article>
+
+          <section class="decision-panel" id="decision-panel" aria-labelledby="decision-heading">
+            <h2 class="panel__label" id="decision-heading">Decision · Your signature is required</h2>
+            <div class="choices" id="choices"></div>
+          </section>
+
+          <section class="consequence" id="consequence" aria-labelledby="consequence-heading" hidden>
+            <h2 class="consequence__heading" id="consequence-heading" tabindex="-1">Case processed</h2>
+            <p class="consequence__decision" id="consequence-decision"></p>
+            <p class="consequence__text" id="consequence-text"></p>
+            <ul class="effects" id="consequence-effects" aria-label="Changes to your records"></ul>
+
+            <aside class="private-message" id="private-message" aria-labelledby="pm-heading" hidden>
+              <p class="private-message__head" id="pm-heading">Private message: Employee 026</p>
+              <div id="pm-body" class="private-message__body"></div>
+              <p class="private-message__system" id="pm-system"></p>
+            </aside>
+
+            <button type="button" id="btn-continue" class="btn btn--primary btn--large">Continue to next case</button>
+          </section>
+        </div>
+      </div>
+
+      <footer class="status-bar">
+        <p id="status-text" role="status">Status: awaiting decision</p>
+        <p class="status-bar__sig">Signing officer: Employee 017</p>
+      </footer>
+    </section>
+
+    <!-- ===== SCREEN: FINAL DECISION ===== -->
+    <section id="screen-final" class="screen screen--final" aria-labelledby="final-heading" hidden>
+      <div class="final-wrap">
+        <p class="eyebrow">Concord · Department of Public Happiness</p>
+        <h1 id="final-heading" class="final-heading" tabindex="-1">End of shift</h1>
+        <p class="final-sub">Your assigned cases have been processed.</p>
+        <div class="final-lines" id="final-lines">
+          <p>You were hired to maintain public happiness.</p>
+          <p>You were given regulations.</p>
+          <p>You were given a salary.</p>
+          <p>You were given a place within a prosperous society.</p>
+          <p class="final-lines__strong">You were also given a choice.</p>
+        </div>
+        <h2 class="final-question">What will you do with what you now know?</h2>
+        <div class="final-options" id="final-options"></div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN: REPAIR STAGE ===== -->
+    <section id="screen-repair" class="screen screen--repair" aria-labelledby="repair-heading" hidden>
+      <div class="repair-wrap">
+        <p class="eyebrow">Draft · Not yet in force</p>
+        <h1 id="repair-heading" class="repair-heading" tabindex="-1">The rulebook is not final</h1>
+        <p class="repair-sub">Refusing the existing arrangement is one decision. Building something better requires more.</p>
+
+        <div class="repair-grid">
+          <section class="paper old-rules" aria-labelledby="old-rules-heading">
+            <h2 class="section-label" id="old-rules-heading">Current regulations · under challenge</h2>
+            <ol class="regulations regulations--struck" id="repair-old-regulations"></ol>
+            <p class="old-rules__agreement"><span class="classified classified--red">Contested</span> Foundational Stability Agreement</p>
+          </section>
+
+          <section class="repair-proposal" aria-labelledby="proposal-heading">
+            <h2 class="section-label section-label--light" id="proposal-heading">Your proposal</h2>
+            <div class="reform reform--baseline">
+              <p class="reform__tag">Included · Baseline</p>
+              <h3 class="reform__title">End the foundational agreement</h3>
+              <p>End the confinement of Subject 000 and guarantee appropriate care, dignity, and protection.</p>
+              <p class="reform__note">This is a proposal, not an order. It requires civic approval and implementation. You cannot impose it alone.</p>
+            </div>
+          </section>
+        </div>
+
+        <fieldset class="reform-picker">
+          <legend class="reform-picker__legend">Choose two additional reforms</legend>
+          <p class="reform-counter" id="reform-counter" aria-live="polite">Reforms selected: 0 / 2</p>
+          <div class="reform-options" id="reform-options"></div>
+        </fieldset>
+
+        <div class="repair-actions">
+          <button type="button" id="btn-submit-reforms" class="btn btn--primary btn--large" disabled aria-describedby="reform-counter">Submit a new social contract</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN: ENDING ===== -->
+    <section id="screen-ending" class="screen screen--ending" aria-labelledby="ending-heading" hidden>
+      <article class="ending" id="ending">
+        <header class="ending__head">
+          <p class="eyebrow" id="ending-eyebrow">Final record</p>
+          <h1 id="ending-heading" class="ending__title" tabindex="-1"></h1>
+        </header>
+        <div class="ending__narrative" id="ending-narrative"></div>
+        <div class="ending__extra" id="ending-extra"></div>
+        <p class="ending__line" id="ending-line"></p>
+        <div class="ending__reflection">
+          <p class="section-label">Reflection</p>
+          <p class="ending__question" id="ending-question"></p>
+          <p class="ending__connections" id="ending-connections"></p>
+        </div>
+
+        <section class="review" aria-labelledby="review-heading">
+          <h2 class="review__heading" id="review-heading">Your shift in review</h2>
+          <div class="review__stats" id="review-stats"></div>
+          <p class="review__note">This was the government's measurement of success. It was never a complete measurement of human well-being.</p>
+          <table class="timeline">
+            <caption class="sr-only">Your decisions in each case</caption>
+            <thead><tr><th scope="col">No.</th><th scope="col">Case</th><th scope="col">Your decision</th></tr></thead>
+            <tbody id="review-timeline"></tbody>
+          </table>
+        </section>
+
+        <div class="ending__actions">
+          <button type="button" id="btn-to-debrief" class="btn btn--primary btn--large">Continue to debrief</button>
+          <button type="button" id="btn-copy-summary" class="btn btn--ghost">Copy my shift summary</button>
+          <button type="button" id="btn-restart-ending" class="btn btn--ghost">Restart</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
+      </article>
+    </section>
+
+    <!-- ===== SCREEN: DEBRIEF ===== -->
+    <section id="screen-debrief" class="screen screen--debrief" aria-labelledby="debrief-heading" hidden>
+      <div class="debrief-wrap">
+        <p class="eyebrow">Resistance · Refusal · Repair</p>
+        <h1 id="debrief-heading" class="debrief-heading" tabindex="-1">Beyond the desk</h1>
+        <p class="debrief-intro">A society's rules may explain our actions, but they do not automatically justify them.</p>
+
+        <div class="debrief-columns" id="debrief-columns"></div>
+
+        <p class="debrief-statement">The most important decision was not whether you followed the rules. It was whether you believed the rules could be changed.</p>
+
+        <section class="discussion" aria-labelledby="discussion-heading">
+          <h2 class="section-label section-label--light" id="discussion-heading">Questions for discussion</h2>
+          <ol class="discussion__list" id="discussion-list"></ol>
+        </section>
+
+        <div class="debrief-actions">
+          <button type="button" id="btn-ideas" class="btn btn--ghost" aria-haspopup="dialog">Ideas behind the game</button>
+          <button type="button" id="btn-replay" class="btn btn--primary btn--large">Replay</button>
+        </div>
+
+        <footer class="credits">
+          <p><strong>Created by Victor Wang</strong></p>
+          <p>University RRR Final Project</p>
+          <p class="credits__note">An original educational project inspired by <cite>Papers, Please</cite> and <cite>The Ones Who Walk Away from Omelas</cite>. No copyrighted game assets, artwork, characters, music, or text are used.</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== DIALOG: restart confirmation ===== -->
+  <dialog id="dialog-restart" class="dialog" aria-labelledby="restart-title">
+    <h2 id="restart-title" class="dialog__title">Abandon current shift?</h2>
+    <p>Your decisions, statistics, and records for this playthrough will be cleared.</p>
+    <div class="dialog__actions">
+      <button type="button" id="btn-restart-cancel" class="btn btn--ghost">Keep working</button>
+      <button type="button" id="btn-restart-confirm" class="btn btn--danger">Restart shift</button>
+    </div>
+  </dialog>
+
+  <!-- ===== DIALOG: ideas behind the game ===== -->
+  <dialog id="dialog-ideas" class="dialog dialog--wide" aria-labelledby="ideas-title">
+    <h2 id="ideas-title" class="dialog__title">Ideas Behind the Game</h2>
+    <p class="dialog__intro">The game is inspired by ideas discussed in these course readings. It is not a literal adaptation of any of them.</p>
+    <ul class="ideas-list" id="ideas-list"></ul>
+    <h3 class="section-label section-label--light">Further connections</h3>
+    <ul class="ideas-list ideas-list--small" id="ideas-further"></ul>
+    <div class="dialog__actions">
+      <button type="button" id="btn-ideas-close" class="btn btn--primary">Close</button>
+    </div>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
