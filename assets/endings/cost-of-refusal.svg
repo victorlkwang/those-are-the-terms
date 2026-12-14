@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
+  <title id="t">A former employee waits at a quiet roadside shelter with a small bag as Concord's lights shine in the distance.</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171C1F"/>
+      <stop offset="0.7" stop-color="#36434A"/>
+      <stop offset="1" stop-color="#55605A"/>
+    </linearGradient>
+    <radialGradient id="cityglow" cx="0.5" cy="1" r="0.6">
+      <stop offset="0" stop-color="#D4AA62" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#D4AA62" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F0C77A" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#F0C77A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="rain" width="24" height="36" patternUnits="userSpaceOnUse">
+      <line x1="18" y1="0" x2="12" y2="14" stroke="#A8B4B4" stroke-width="1"/>
+      <line x1="6" y1="18" x2="0" y2="32" stroke="#A8B4B4" stroke-width="1"/>
+    </pattern>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#000" opacity="0.18"/>
+      <circle cx="4.5" cy="4" r="0.5" fill="#fff" opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sky)"/>
+
+  <!-- Distant Concord, still glowing -->
+  <ellipse cx="150" cy="226" rx="180" ry="60" fill="url(#cityglow)"/>
+  <g fill="#232A2A">
+    <rect x="40" y="196" width="18" height="34"/><rect x="62" y="186" width="14" height="44"/><rect x="80" y="200" width="22" height="30"/>
+    <rect x="106" y="160" width="16" height="70"/><polygon points="106,160 114,146 122,160"/>
+    <rect x="126" y="192" width="20" height="38"/><rect x="150" y="182" width="16" height="48"/><rect x="170" y="200" width="26" height="30"/>
+    <rect x="200" y="194" width="14" height="36"/><rect x="218" y="206" width="22" height="24"/>
+  </g>
+  <g fill="#E8C37E">
+    <rect x="44" y="204" width="3" height="3"/><rect x="66" y="196" width="3" height="3"/><rect x="70" y="210" width="3" height="3"/><rect x="86" y="208" width="3" height="3"/>
+    <rect x="110" y="172" width="3" height="3"/><rect x="115" y="186" width="3" height="3"/><rect x="110" y="200" width="3" height="3"/><rect x="132" y="200" width="3" height="3"/>
+    <rect x="154" y="192" width="3" height="3"/><rect x="159" y="206" width="3" height="3"/><rect x="176" y="208" width="3" height="3"/><rect x="204" y="204" width="3" height="3"/><rect x="224" y="214" width="3" height="3"/>
+  </g>
+
+  <!-- Ground and wet road -->
+  <rect x="0" y="228" width="640" height="132" fill="#1E2420"/>
+  <polygon points="250,228 290,228 470,360 40,360" fill="#2A3130"/>
+  <g stroke="#8b8f80" stroke-width="3" opacity="0.5">
+    <line x1="272" y1="236" x2="274" y2="248"/><line x1="276" y1="262" x2="280" y2="282"/><line x1="284" y1="302" x2="290" y2="332"/>
+  </g>
+  <!-- puddles reflecting the city -->
+  <ellipse cx="180" cy="318" rx="46" ry="6" fill="#3c4a4c"/>
+  <ellipse cx="180" cy="318" rx="20" ry="2" fill="#D4AA62" opacity="0.35"/>
+
+  <!-- Bus shelter -->
+  <ellipse cx="516" cy="300" rx="110" ry="16" fill="#D4AA62" opacity="0.12"/>
+  <polygon points="414,118 626,118 616,134 424,134" fill="#2C3330"/>
+  <rect x="428" y="134" width="7" height="170" fill="#2C3330"/>
+  <rect x="604" y="134" width="7" height="170" fill="#2C3330"/>
+  <rect x="440" y="146" width="160" height="118" fill="#9FB0B0" opacity="0.12"/>
+  <line x1="520" y1="146" x2="520" y2="264" stroke="#2C3330" stroke-width="3"/>
+  <!-- blank timetable panel -->
+  <rect x="452" y="160" width="40" height="54" fill="#C0C5B8" opacity="0.18"/>
+  <!-- lamp under the roof -->
+  <circle cx="520" cy="146" r="46" fill="url(#lamp)"/>
+  <rect x="510" y="134" width="20" height="6" fill="#D4AA62"/>
+  <!-- bench -->
+  <rect x="452" y="254" width="136" height="8" fill="#3A433D"/>
+  <rect x="460" y="262" width="5" height="34" fill="#2C3330"/><rect x="576" y="262" width="5" height="34" fill="#2C3330"/>
+
+  <!-- Seated figure holding an envelope -->
+  <g fill="#171A17">
+    <circle cx="506" cy="200" r="11"/>
+    <path d="M 490 256 Q 492 214 506 212 Q 522 214 524 256 Z"/>
+    <path d="M 492 254 L 522 254 L 528 282 L 520 296 L 512 296 L 516 280 L 498 276 L 494 296 L 486 296 L 488 270 Z"/>
+  </g>
+  <rect x="507" y="236" width="16" height="10" fill="#E8E0CD" transform="rotate(-10 515 241)"/>
+  <line x1="508" y1="239" x2="522" y2="236" stroke="#b9b096" stroke-width="1" transform="rotate(-10 515 241)"/>
+  <!-- small bag -->
+  <rect x="544" y="232" width="30" height="22" rx="3" fill="#4B5547"/>
+  <path d="M 551 232 v -6 h 16 v 6" fill="none" stroke="#4B5547" stroke-width="3"/>
+
+  <!-- Rain -->
+  <rect width="640" height="360" fill="url(#rain)" opacity="0.28"/>
+  <rect width="640" height="360" fill="url(#grain)"/>
+</svg>

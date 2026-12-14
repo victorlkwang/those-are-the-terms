@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
+  <title id="t">An employee sits alone at a cramped office desk with a new case file waiting under a dim lamp.</title>
+  <defs>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8E0CD" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#E8E0CD" stop-opacity="0.02"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.42" cy="0.55" r="0.8">
+      <stop offset="0.45" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.7"/>
+    </radialGradient>
+    <pattern id="fabric" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 L6 0" stroke="#2f362a" stroke-width="1"/>
+    </pattern>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#000" opacity="0.18"/>
+      <circle cx="4.5" cy="4" r="0.5" fill="#fff" opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <!-- Office depth -->
+  <rect width="640" height="360" fill="#20241F"/>
+  <rect width="640" height="56" fill="#161915"/>
+  <g stroke="#262b22" stroke-width="2">
+    <line x1="0" y1="56" x2="640" y2="56"/>
+    <line x1="120" y1="0" x2="120" y2="56"/><line x1="280" y1="0" x2="280" y2="56"/><line x1="440" y1="0" x2="440" y2="56"/><line x1="600" y1="0" x2="600" y2="56"/>
+  </g>
+  <polygon points="0,236 640,226 640,360 0,360" fill="#181B16"/>
+  <g stroke="#22261f" stroke-width="1.5">
+    <line x1="560" y1="200" x2="300" y2="360"/><line x1="560" y1="200" x2="520" y2="360"/><line x1="560" y1="200" x2="640" y2="300"/>
+  </g>
+
+  <!-- Distant fluorescent tubes (some dark) -->
+  <rect x="470" y="62" width="60" height="5" fill="#9aa08f" opacity="0.5"/>
+  <rect x="540" y="70" width="38" height="4" fill="#3a3f35"/>
+  <rect x="588" y="76" width="26" height="3" fill="#9aa08f" opacity="0.35"/>
+
+  <!-- Rows of empty cubicles receding -->
+  <g>
+    <rect x="380" y="198" width="260" height="30" fill="#353C30"/>
+    <rect x="380" y="198" width="260" height="2" fill="#4A5242"/>
+    <rect x="380" y="195" width="3" height="33" fill="#454D3E"/>
+    <rect x="444" y="195" width="3" height="33" fill="#454D3E"/>
+    <rect x="508" y="195" width="3" height="33" fill="#454D3E"/>
+    <rect x="572" y="195" width="3" height="33" fill="#454D3E"/>
+    <rect x="636" y="195" width="3" height="33" fill="#454D3E"/>
+    <rect x="400" y="186" width="240" height="22" fill="#30372C"/>
+    <rect x="400" y="186" width="240" height="2" fill="#4A5242"/>
+    <rect x="400" y="183" width="3" height="25" fill="#454D3E"/>
+    <rect x="446" y="183" width="3" height="25" fill="#454D3E"/>
+    <rect x="492" y="183" width="3" height="25" fill="#454D3E"/>
+    <rect x="538" y="183" width="3" height="25" fill="#454D3E"/>
+    <rect x="584" y="183" width="3" height="25" fill="#454D3E"/>
+    <rect x="630" y="183" width="3" height="25" fill="#454D3E"/>
+    <rect x="420" y="178" width="220" height="15" fill="#2C3228"/>
+    <rect x="420" y="178" width="220" height="2" fill="#4A5242"/>
+    <rect x="420" y="175" width="3" height="18" fill="#454D3E"/>
+    <rect x="452" y="175" width="3" height="18" fill="#454D3E"/>
+    <rect x="484" y="175" width="3" height="18" fill="#454D3E"/>
+    <rect x="516" y="175" width="3" height="18" fill="#454D3E"/>
+    <rect x="548" y="175" width="3" height="18" fill="#454D3E"/>
+    <rect x="580" y="175" width="3" height="18" fill="#454D3E"/>
+    <rect x="612" y="175" width="3" height="18" fill="#454D3E"/>
+    <rect x="440" y="172" width="200" height="10" fill="#282D24"/>
+    <rect x="440" y="172" width="200" height="2" fill="#4A5242"/>
+    <rect x="440" y="169" width="3" height="13" fill="#454D3E"/>
+    <rect x="462" y="169" width="3" height="13" fill="#454D3E"/>
+    <rect x="484" y="169" width="3" height="13" fill="#454D3E"/>
+    <rect x="506" y="169" width="3" height="13" fill="#454D3E"/>
+    <rect x="528" y="169" width="3" height="13" fill="#454D3E"/>
+    <rect x="550" y="169" width="3" height="13" fill="#454D3E"/>
+    <rect x="572" y="169" width="3" height="13" fill="#454D3E"/>
+    <rect x="594" y="169" width="3" height="13" fill="#454D3E"/>
+    <rect x="616" y="169" width="3" height="13" fill="#454D3E"/>
+    <rect x="638" y="169" width="3" height="13" fill="#454D3E"/>
+  </g>
+  <!-- Wall clock: late -->
+  <g transform="translate(150 98)">
+    <circle r="27" fill="#C0C5B8"/>
+    <circle r="27" fill="none" stroke="#171A17" stroke-width="4"/>
+    <g stroke="#292B25" stroke-width="2">
+      <line x1="0" y1="-21" x2="0" y2="-16"/><line x1="21" y1="0" x2="16" y2="0"/><line x1="0" y1="21" x2="0" y2="16"/><line x1="-21" y1="0" x2="-16" y2="0"/>
+    </g>
+    <line x1="0" y1="0" x2="-5" y2="-12" stroke="#292B25" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="-2" y2="-19" stroke="#292B25" stroke-width="2" stroke-linecap="round"/>
+    <circle r="2" fill="#A34B43"/>
+  </g>
+
+  <!-- Foreground cubicle walls -->
+  <rect x="0" y="118" width="44" height="242" fill="#30372B"/>
+  <rect x="0" y="118" width="44" height="242" fill="url(#fabric)"/>
+  <rect x="44" y="150" width="326" height="104" fill="#2C3227"/>
+  <rect x="44" y="150" width="326" height="104" fill="url(#fabric)"/>
+  <rect x="44" y="146" width="326" height="6" fill="#454D3E"/>
+  <rect x="0" y="114" width="46" height="6" fill="#454D3E"/>
+  <!-- pinned notice with a stamp-shaped mark -->
+  <rect x="284" y="166" width="40" height="50" fill="#C0C5B8" opacity="0.85"/>
+  <g stroke="#7a7d70" stroke-width="1.5"><line x1="290" y1="176" x2="318" y2="176"/><line x1="290" y1="184" x2="316" y2="184"/><line x1="290" y1="192" x2="312" y2="192"/></g>
+  <rect x="294" y="198" width="22" height="12" fill="none" stroke="#A34B43" stroke-width="2" transform="rotate(-8 305 204)"/>
+
+  <!-- Fluorescent fixture directly overhead -->
+  <rect x="160" y="34" width="140" height="10" fill="#2f342b"/>
+  <rect x="166" y="44" width="128" height="5" fill="#E8E0CD" opacity="0.85"/>
+  <polygon points="166,49 294,49 390,340 70,340" fill="url(#cone)"/>
+
+  <!-- Chair -->
+  <rect x="186" y="214" width="62" height="40" rx="4" fill="#2a3026"/>
+  <!-- Slumped seated employee -->
+  <circle cx="214" cy="200" r="13" fill="#0c0e0b"/>
+  <path d="M 186 262 Q 190 216 212 214 Q 246 216 250 262 Z" fill="#0c0e0b"/>
+  <path d="M 240 236 Q 262 244 282 252 L 280 260 L 238 250 Z" fill="#0c0e0b"/>
+
+  <!-- Desk -->
+  <polygon points="44,250 380,250 396,268 28,268" fill="#4A5242"/>
+  <rect x="34" y="268" width="356" height="92" fill="#262B22"/>
+  <rect x="300" y="276" width="80" height="84" fill="#20241d"/>
+  <line x1="300" y1="300" x2="380" y2="300" stroke="#30362a" stroke-width="2"/>
+  <line x1="300" y1="326" x2="380" y2="326" stroke="#30362a" stroke-width="2"/>
+
+  <!-- Personnel folder and fresh case file -->
+  <polygon points="264,256 346,256 352,264 258,264" fill="#77836A"/>
+  <polygon points="276,251 344,251 350,259 270,259" fill="#D4AA62"/>
+  <rect x="300" y="252" width="16" height="4" fill="#E8E0CD" opacity="0.8"/>
+  <!-- mug -->
+  <rect x="96" y="234" width="16" height="18" fill="#5f6857"/>
+  <path d="M 112 238 Q 120 243 112 248" fill="none" stroke="#5f6857" stroke-width="3"/>
+  <!-- tray of older files -->
+  <polygon points="130,240 186,240 190,252 126,252" fill="#3b4234"/>
+  <g fill="#b9b096"><rect x="134" y="236" width="48" height="3"/><rect x="136" y="232" width="46" height="3"/></g>
+
+  <rect width="640" height="360" fill="url(#vig)"/>
+  <rect width="640" height="360" fill="url(#grain)"/>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
+  <title id="t">A lone person carrying a small suitcase walks through Concord's open gate toward the dawn, leaving the city behind.</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3E4844"/>
+      <stop offset="0.5" stop-color="#8A9488"/>
+      <stop offset="1" stop-color="#EEDDB6"/>
+    </linearGradient>
+    <radialGradient id="dawn" cx="0.9" cy="0.7" r="0.45">
+      <stop offset="0" stop-color="#F6E9C8" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#F6E9C8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2E3529"/>
+      <stop offset="1" stop-color="#7F8A6E"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4C5446"/>
+      <stop offset="1" stop-color="#D9CDAE"/>
+    </linearGradient>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#000" opacity="0.15"/>
+      <circle cx="4.5" cy="4" r="0.5" fill="#fff" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <!-- Sky and dawn -->
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <rect width="640" height="360" fill="url(#dawn)"/>
+  <circle cx="584" cy="246" r="34" fill="#F7EDD4"/>
+  <g stroke="#F7EDD4" stroke-width="2" opacity="0.6">
+    <line x1="584" y1="196" x2="584" y2="180"/><line x1="548" y1="212" x2="536" y2="200"/><line x1="620" y1="212" x2="632" y2="200"/>
+    <line x1="530" y1="238" x2="514" y2="236"/>
+  </g>
+  <!-- birds -->
+  <g fill="none" stroke="#5a6157" stroke-width="1.6">
+    <path d="M 470 120 q 5 -5 10 0 q 5 -5 10 0"/><path d="M 500 104 q 4 -4 8 0 q 4 -4 8 0"/>
+  </g>
+
+  <!-- City: skyline and government tower (intact) -->
+  <g fill="#4A5347">
+    <rect x="0" y="150" width="34" height="100"/><rect x="38" y="122" width="30" height="128"/>
+    <rect x="120" y="140" width="36" height="110"/><rect x="160" y="168" width="40" height="82"/>
+    <rect x="204" y="186" width="30" height="64"/>
+  </g>
+  <g fill="#3B4339">
+    <rect x="74" y="70" width="40" height="180"/>
+    <polygon points="74,70 94,34 114,70"/>
+    <rect x="91" y="18" width="6" height="18"/>
+  </g>
+  <circle cx="94" cy="92" r="10" fill="none" stroke="#C9B98E" stroke-width="2"/>
+  <circle cx="94" cy="92" r="5" fill="#C9B98E" opacity="0.6"/>
+  <g fill="#C9B98E" opacity="0.55">
+    <rect x="44" y="134" width="4" height="5"/><rect x="56" y="150" width="4" height="5"/><rect x="44" y="166" width="4" height="5"/>
+    <rect x="128" y="152" width="4" height="5"/><rect x="140" y="168" width="4" height="5"/><rect x="168" y="180" width="4" height="5"/>
+    <rect x="82" y="116" width="4" height="5"/><rect x="100" y="132" width="4" height="5"/><rect x="82" y="148" width="4" height="5"/>
+  </g>
+
+  <!-- City wall with open gate -->
+  <rect x="0" y="214" width="250" height="52" fill="#353D33"/>
+  <g fill="#353D33">
+    <rect x="4" y="204" width="14" height="12"/><rect x="34" y="204" width="14" height="12"/><rect x="64" y="204" width="14" height="12"/>
+    <rect x="94" y="204" width="14" height="12"/><rect x="190" y="204" width="14" height="12"/><rect x="220" y="204" width="14" height="12"/>
+  </g>
+  <rect x="122" y="196" width="62" height="20" fill="#2F362D"/>
+  <path d="M 132 266 V 236 A 21 21 0 0 1 174 236 V 266 Z" fill="#E2D3AE"/>
+  <polygon points="132,236 120,232 120,268 132,266" fill="#262c24"/>
+  <polygon points="174,236 186,232 186,268 174,266" fill="#262c24"/>
+
+  <!-- Ground -->
+  <polygon points="0,262 640,250 640,360 0,360" fill="url(#field)"/>
+  <!-- Road from the gate toward the dawn -->
+  <polygon points="140,266 168,266 640,296 640,348" fill="url(#road)"/>
+  <g stroke="#9c9c84" stroke-width="2" stroke-dasharray="10 14" opacity="0.6">
+    <line x1="160" y1="267" x2="640" y2="322"/>
+  </g>
+  <!-- field furrows -->
+  <g stroke="#3a4234" stroke-width="1.4" opacity="0.7">
+    <line x1="0" y1="300" x2="260" y2="290"/><line x1="0" y1="330" x2="330" y2="314"/><line x1="0" y1="352" x2="420" y2="334"/>
+  </g>
+  <!-- small fence posts -->
+  <g fill="#3b4234">
+    <rect x="260" y="262" width="3" height="12"/><rect x="330" y="266" width="3" height="13"/><rect x="410" y="270" width="3" height="14"/><rect x="500" y="274" width="4" height="16"/>
+  </g>
+
+  <!-- Long shadow behind the walker -->
+  <polygon points="414,321 430,321 336,333 318,331" fill="#1d221b" opacity="0.35"/>
+  <!-- Walker with suitcase, heading right -->
+  <g fill="#171A17">
+    <circle cx="424" cy="262" r="8"/>
+    <path d="M 414 272 Q 424 266 434 272 L 437 298 L 413 298 Z"/>
+    <path d="M 417 297 L 408 322 L 414 323 L 424 300 Z"/>
+    <path d="M 427 297 L 438 321 L 444 319 L 432 296 Z"/>
+    <path d="M 433 276 L 446 292 L 442 295 L 430 282 Z"/>
+    <rect x="440" y="292" width="20" height="15" rx="2"/>
+    <path d="M 446 292 v -3 h 8 v 3" fill="none" stroke="#171A17" stroke-width="2"/>
+  </g>
+
+  <rect width="640" height="360" fill="url(#grain)"/>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
+  <title id="t">Citizens and employees gather around an open social contract in a sunlit public assembly room.</title>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8CFB6"/>
+      <stop offset="1" stop-color="#C6BC9F"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8E6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFF8E6" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#000" opacity="0.08"/>
+      <circle cx="4.5" cy="4" r="0.5" fill="#fff" opacity="0.08"/>
+    </pattern>
+    <g id="seated">
+      <circle cx="0" cy="-40" r="9"/>
+      <path d="M -15 0 Q -14 -28 0 -30 Q 14 -28 15 0 Z"/>
+    </g>
+  </defs>
+
+  <!-- Room -->
+  <rect width="640" height="360" fill="url(#wall)"/>
+  <rect y="0" width="640" height="18" fill="#B3A988"/>
+  <polygon points="0,236 640,236 640,360 0,360" fill="#A89E7F"/>
+  <g stroke="#9a906f" stroke-width="1.5">
+    <line x1="0" y1="270" x2="640" y2="270"/><line x1="0" y1="316" x2="640" y2="316"/>
+  </g>
+
+  <!-- Tall windows with daylight -->
+  <g>
+    <rect x="132" y="40" width="80" height="150" fill="#F6EFDC"/>
+    <rect x="280" y="40" width="80" height="150" fill="#F6EFDC"/>
+    <rect x="428" y="40" width="80" height="150" fill="#F6EFDC"/>
+  </g>
+  <g fill="none" stroke="#77836A" stroke-width="5">
+    <rect x="132" y="40" width="80" height="150"/><rect x="280" y="40" width="80" height="150"/><rect x="428" y="40" width="80" height="150"/>
+  </g>
+  <g stroke="#77836A" stroke-width="3">
+    <line x1="172" y1="40" x2="172" y2="190"/><line x1="132" y1="104" x2="212" y2="104"/>
+    <line x1="320" y1="40" x2="320" y2="190"/><line x1="280" y1="104" x2="360" y2="104"/>
+    <line x1="468" y1="40" x2="468" y2="190"/><line x1="428" y1="104" x2="508" y2="104"/>
+  </g>
+  <!-- distant greenery -->
+  <g fill="#A7B48F"><rect x="135" y="160" width="74" height="28"/><rect x="283" y="166" width="74" height="22"/><rect x="431" y="158" width="74" height="30"/></g>
+  <g fill="url(#beam)">
+    <polygon points="132,190 212,190 270,330 90,330"/>
+    <polygon points="280,190 360,190 400,330 240,330"/>
+    <polygon points="428,190 508,190 560,330 380,330"/>
+  </g>
+
+  <!-- Seal on the wall, left -->
+  <g transform="translate(64 86)" fill="none" stroke="#77836A">
+    <circle r="22" stroke-width="3"/><circle r="15" stroke-width="1.2"/>
+    <path d="M -9 4 A 9 9 0 0 1 9 4 Z" fill="#77836A" stroke="none"/>
+    <line x1="-11" y1="8" x2="11" y2="8" stroke-width="2"/>
+  </g>
+  <!-- Partly open door, right -->
+  <rect x="560" y="96" width="60" height="140" fill="#FFF5DE"/>
+  <polygon points="560,96 586,104 586,238 560,236" fill="#77836A"/>
+  <rect x="556" y="92" width="68" height="6" fill="#5E6B52"/>
+  <polygon points="586,236 620,236 640,280 590,280" fill="#FFF5DE" opacity="0.4"/>
+
+  <!-- Back row: people across the table -->
+  <g>
+    <use href="#seated" transform="translate(196 234)" fill="#4B5640"/>
+    <use href="#seated" transform="translate(252 226)" fill="#A34B43"/>
+    <use href="#seated" transform="translate(320 222)" fill="#292B25"/>
+    <use href="#seated" transform="translate(388 226)" fill="#8B6F3A"/>
+    <use href="#seated" transform="translate(446 234)" fill="#5E6B52"/>
+  </g>
+
+  <!-- Round table -->
+  <ellipse cx="320" cy="262" rx="200" ry="44" fill="#5E6B52"/>
+  <ellipse cx="320" cy="256" rx="200" ry="44" fill="#8BA678"/>
+  <ellipse cx="320" cy="256" rx="186" ry="38" fill="none" stroke="#77836A" stroke-width="2"/>
+  <!-- Open social contract -->
+  <polygon points="262,240 318,236 322,268 256,272" fill="#F3EBD6"/>
+  <polygon points="322,236 380,240 386,272 322,268" fill="#E8E0CD"/>
+  <g stroke="#9a906f" stroke-width="1.3">
+    <line x1="268" y1="246" x2="310" y2="243"/><line x1="268" y1="252" x2="312" y2="249"/><line x1="267" y1="258" x2="306" y2="255"/>
+    <line x1="330" y1="244" x2="372" y2="247"/><line x1="330" y1="250" x2="374" y2="253"/><line x1="330" y1="256" x2="366" y2="259"/>
+  </g>
+  <circle cx="356" cy="264" r="4" fill="none" stroke="#77836A" stroke-width="1.5"/>
+  <!-- other papers on the table -->
+  <rect x="190" y="250" width="30" height="18" fill="#E8E0CD" transform="rotate(-8 205 259)"/>
+  <rect x="420" y="252" width="30" height="18" fill="#E8E0CD" transform="rotate(7 435 261)"/>
+
+  <!-- Front row, seen from behind -->
+  <use href="#seated" transform="translate(150 330) scale(1.6)" fill="#292B25"/>
+  <use href="#seated" transform="translate(500 332) scale(1.6)" fill="#3C4535"/>
+  <!-- An empty chair, pulled out: room for more -->
+  <g fill="none" stroke="#D4AA62" stroke-width="5" stroke-linecap="round">
+    <path d="M 296 300 L 296 352"/><path d="M 344 300 L 344 352"/>
+    <path d="M 292 300 L 348 300"/><path d="M 292 318 L 348 318"/>
+  </g>
+
+  <rect width="640" height="360" fill="url(#grain)"/>
+</svg>
