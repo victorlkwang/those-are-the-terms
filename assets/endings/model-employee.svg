@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
+  <title id="t">An employee in a newly appointed government office overlooks Concord while a closed archive cabinet remains in shadow.</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D4AA62"/>
+      <stop offset="0.7" stop-color="#E8D9B4"/>
+      <stop offset="1" stop-color="#E8E0CD"/>
+    </linearGradient>
+    <linearGradient id="shadowL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d0f0c" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#0d0f0c" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.55"/>
+    </radialGradient>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#000" opacity="0.16"/>
+      <circle cx="4.5" cy="4" r="0.5" fill="#fff" opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <!-- Wall and floor -->
+  <rect width="640" height="360" fill="#272C24"/>
+  <polygon points="0,282 640,282 640,360 0,360" fill="#1C201A"/>
+  <g stroke="#2E3429" stroke-width="1.5">
+    <line x1="320" y1="282" x2="40" y2="360"/><line x1="320" y1="282" x2="180" y2="360"/>
+    <line x1="320" y1="282" x2="460" y2="360"/><line x1="320" y1="282" x2="600" y2="360"/>
+    <line x1="0" y1="306" x2="640" y2="306"/><line x1="0" y1="334" x2="640" y2="334"/>
+  </g>
+
+  <!-- Window with city view -->
+  <rect x="196" y="48" width="248" height="190" fill="url(#sky)"/>
+  <circle cx="320" cy="120" r="34" fill="#F2E7CB" opacity="0.7"/>
+  <g fill="#8A957A">
+    <rect x="200" y="150" width="30" height="78"/><rect x="236" y="132" width="26" height="96"/>
+    <rect x="378" y="138" width="28" height="90"/><rect x="410" y="156" width="32" height="72"/>
+  </g>
+  <g fill="#6C775F">
+    <rect x="262" y="160" width="34" height="68"/><rect x="344" y="160" width="34" height="68"/>
+    <rect x="306" y="96" width="28" height="132"/>
+    <polygon points="306,96 320,70 334,96"/>
+  </g>
+  <g fill="#E8C98A">
+    <rect x="243" y="142" width="5" height="6"/><rect x="252" y="142" width="5" height="6"/><rect x="243" y="158" width="5" height="6"/><rect x="252" y="174" width="5" height="6"/>
+    <rect x="386" y="150" width="5" height="6"/><rect x="395" y="166" width="5" height="6"/><rect x="386" y="182" width="5" height="6"/>
+    <rect x="312" y="110" width="5" height="6"/><rect x="323" y="110" width="5" height="6"/><rect x="312" y="126" width="5" height="6"/><rect x="323" y="142" width="5" height="6"/><rect x="312" y="158" width="5" height="6"/>
+    <rect x="270" y="172" width="5" height="6"/><rect x="282" y="188" width="5" height="6"/><rect x="352" y="172" width="5" height="6"/><rect x="364" y="188" width="5" height="6"/>
+  </g>
+  <!-- Orderly public square -->
+  <rect x="196" y="222" width="248" height="16" fill="#A9B494"/>
+  <g fill="#5E6B52">
+    <circle cx="214" cy="222" r="5"/><circle cx="238" cy="222" r="5"/><circle cx="262" cy="222" r="5"/><circle cx="286" cy="222" r="5"/>
+    <circle cx="354" cy="222" r="5"/><circle cx="378" cy="222" r="5"/><circle cx="402" cy="222" r="5"/><circle cx="426" cy="222" r="5"/>
+  </g>
+  <!-- Window frame -->
+  <g fill="none" stroke="#171A17">
+    <rect x="196" y="48" width="248" height="190" stroke-width="8"/>
+    <line x1="278" y1="48" x2="278" y2="238" stroke-width="5"/>
+    <line x1="362" y1="48" x2="362" y2="238" stroke-width="5"/>
+    <line x1="196" y1="140" x2="444" y2="140" stroke-width="4"/>
+  </g>
+  <!-- Light falling into the room -->
+  <polygon points="196,238 444,238 540,360 100,360" fill="#E8E0CD" opacity="0.07"/>
+
+  <!-- Pillars -->
+  <g fill="#343B2E">
+    <rect x="150" y="30" width="26" height="252"/><rect x="464" y="30" width="26" height="252"/>
+  </g>
+  <g fill="#41493A">
+    <rect x="144" y="26" width="38" height="10"/><rect x="458" y="26" width="38" height="10"/>
+    <rect x="144" y="272" width="38" height="10"/><rect x="458" y="272" width="38" height="10"/>
+  </g>
+
+  <!-- Seal above window -->
+  <g transform="translate(320 26)" fill="none" stroke="#D4AA62">
+    <circle r="17" stroke-width="2.5"/><circle r="12" stroke-width="1"/>
+    <path d="M -7 3 A 7 7 0 0 1 7 3 Z" fill="#D4AA62" stroke="none"/>
+    <line x1="-8" y1="6" x2="8" y2="6" stroke-width="1.5"/>
+  </g>
+
+  <!-- Right: flag stand (order) -->
+  <line x1="560" y1="96" x2="560" y2="282" stroke="#5a5040" stroke-width="4"/>
+  <circle cx="560" cy="92" r="5" fill="#D4AA62"/>
+  <path d="M 562 102 L 616 108 L 612 168 L 562 162 Z" fill="#8BA678"/>
+  <circle cx="588" cy="135" r="12" fill="none" stroke="#E8E0CD" stroke-width="2"/>
+  <rect x="546" y="276" width="28" height="8" fill="#3b3428"/>
+
+  <!-- Left: closed archive cabinet in shadow -->
+  <rect x="34" y="138" width="92" height="144" fill="#1F241C"/>
+  <g stroke="#2E3529" stroke-width="2">
+    <line x1="38" y1="184" x2="122" y2="184"/><line x1="38" y1="232" x2="122" y2="232"/>
+  </g>
+  <g fill="#3A4233">
+    <rect x="68" y="156" width="24" height="5"/><rect x="68" y="204" width="24" height="5"/><rect x="68" y="252" width="24" height="5"/>
+  </g>
+  <rect x="73" y="214" width="14" height="11" fill="#6b5a3a"/>
+  <path d="M 75 214 V 209 A 5 5 0 0 1 85 209 V 214" fill="none" stroke="#6b5a3a" stroke-width="2"/>
+  <rect x="0" y="0" width="200" height="360" fill="url(#shadowL)"/>
+
+  <!-- Seated employee silhouette -->
+  <rect x="298" y="244" width="44" height="26" fill="#2a3024"/>
+  <circle cx="320" cy="226" r="11" fill="#171A17"/>
+  <path d="M 298 272 Q 300 240 320 238 Q 340 240 342 272 Z" fill="#171A17"/>
+
+  <!-- Desk -->
+  <polygon points="168,262 472,262 502,292 138,292" fill="#4B5640"/>
+  <rect x="146" y="292" width="348" height="54" fill="#2E3528"/>
+  <line x1="146" y1="292" x2="494" y2="292" stroke="#5E6B52" stroke-width="2"/>
+  <circle cx="320" cy="318" r="14" fill="none" stroke="#454f3c" stroke-width="2"/>
+  <circle cx="320" cy="318" r="8" fill="none" stroke="#454f3c" stroke-width="1"/>
+
+  <!-- Neat document stacks -->
+  <g fill="#E8E0CD" stroke="#b9b096" stroke-width="0.8">
+    <polygon points="216,266 262,266 266,276 212,276"/>
+    <polygon points="217,262 263,262 267,272 213,272"/>
+    <polygon points="218,258 264,258 268,268 214,268"/>
+  </g>
+  <!-- Promotion envelope with seal -->
+  <g transform="translate(372 266) rotate(-4)">
+    <rect x="0" y="0" width="56" height="20" fill="#E8E0CD"/>
+    <path d="M 0 0 L 28 12 L 56 0" fill="none" stroke="#b9b096" stroke-width="1.5"/>
+    <circle cx="28" cy="12" r="4.5" fill="#A34B43"/>
+  </g>
+  <!-- Pen -->
+  <line x1="290" y1="278" x2="312" y2="272" stroke="#D4AA62" stroke-width="2.5" stroke-linecap="round"/>
+
+  <rect width="640" height="360" fill="url(#vig)"/>
+  <rect width="640" height="360" fill="url(#grain)"/>
+</svg>

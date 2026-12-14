@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
+  <title id="t">Residents and employees gather peacefully outside Concord's municipal building with shared documentation.</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2C3429"/>
+      <stop offset="1" stop-color="#6E7A62"/>
+    </linearGradient>
+    <linearGradient id="doorlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D4AA62" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#D4AA62" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#000" opacity="0.16"/>
+      <circle cx="4.5" cy="4" r="0.5" fill="#fff" opacity="0.05"/>
+    </pattern>
+    <g id="p">
+      <circle cx="0" cy="-46" r="7"/>
+      <path d="M -10 -37 Q 0 -41 10 -37 L 11 0 L -11 0 Z"/>
+    </g>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sky)"/>
+
+  <!-- Municipal building -->
+  <polygon points="140,112 320,58 500,112" fill="#4B5442"/>
+  <polygon points="168,106 320,72 472,106" fill="#3D4537"/>
+  <g transform="translate(320 92)" fill="none" stroke="#D4AA62" stroke-width="2">
+    <circle r="12"/><circle r="7" stroke-width="1"/>
+  </g>
+  <rect x="150" y="112" width="340" height="16" fill="#5A6450"/>
+  <rect x="156" y="128" width="328" height="104" fill="#353C30"/>
+  <g fill="#6A755D">
+    <rect x="172" y="128" width="16" height="104"/><rect x="214" y="128" width="16" height="104"/><rect x="256" y="128" width="16" height="104"/>
+    <rect x="368" y="128" width="16" height="104"/><rect x="410" y="128" width="16" height="104"/><rect x="452" y="128" width="16" height="104"/>
+  </g>
+  <!-- Open, lit doorway: the review begins -->
+  <rect x="296" y="146" width="48" height="86" fill="#E2BE78"/>
+  <polygon points="296,146 284,150 284,236 296,232" fill="#2a3025"/>
+  <rect x="306" y="160" width="28" height="4" fill="#F2DCA8"/>
+  <!-- lit side windows -->
+  <g fill="#C9A35C" opacity="0.75">
+    <rect x="194" y="150" width="12" height="22"/><rect x="236" y="150" width="12" height="22"/>
+    <rect x="390" y="150" width="12" height="22"/><rect x="432" y="150" width="12" height="22"/>
+  </g>
+  <!-- steps -->
+  <rect x="146" y="232" width="348" height="8" fill="#5A6450"/>
+  <rect x="136" y="240" width="368" height="8" fill="#4D5645"/>
+  <rect x="126" y="248" width="388" height="8" fill="#424A3B"/>
+
+  <!-- Square -->
+  <polygon points="0,256 640,256 640,360 0,360" fill="#262B22"/>
+  <polygon points="296,256 344,256 470,360 170,360" fill="url(#doorlight)"/>
+  <g stroke="#2F352A" stroke-width="1.5">
+    <line x1="0" y1="282" x2="640" y2="282"/><line x1="0" y1="316" x2="640" y2="316"/>
+    <line x1="320" y1="256" x2="80" y2="360"/><line x1="320" y1="256" x2="560" y2="360"/>
+  </g>
+
+  <!-- Crowd, facing the building -->
+  <g fill="#3A4334">
+    <use href="#p" transform="translate(214 276) scale(0.7)"/><use href="#p" transform="translate(246 278) scale(0.72)"/>
+    <use href="#p" transform="translate(280 276) scale(0.7)"/><use href="#p" transform="translate(360 276) scale(0.7)"/>
+    <use href="#p" transform="translate(394 278) scale(0.72)"/><use href="#p" transform="translate(426 276) scale(0.7)"/>
+  </g>
+  <g fill="#1E231B">
+    <use href="#p" transform="translate(190 306) scale(0.95)"/><use href="#p" transform="translate(232 310) scale(1)"/>
+    <use href="#p" transform="translate(270 304) scale(0.92)"/><use href="#p" transform="translate(312 312) scale(1.05)"/>
+    <use href="#p" transform="translate(352 306) scale(0.95)"/><use href="#p" transform="translate(392 310) scale(1)"/>
+    <use href="#p" transform="translate(432 304) scale(0.9)"/>
+  </g>
+  <!-- raised papers and scarves -->
+  <g fill="#E8E0CD">
+    <rect x="240" y="252" width="12" height="15" transform="rotate(-6 246 259)"/>
+    <rect x="356" y="250" width="12" height="15" transform="rotate(5 362 257)"/>
+  </g>
+  <g fill="#D4AA62"><rect x="226" y="272" width="12" height="4"/><rect x="386" y="272" width="12" height="4"/></g>
+  <rect x="304" y="270" width="16" height="4" fill="#8BA678"/>
+  <rect x="264" y="268" width="12" height="4" fill="#A34B43"/>
+
+  <!-- Foreground left: shared noticeboard -->
+  <rect x="34" y="216" width="6" height="112" fill="#2b2a22"/><rect x="134" y="216" width="6" height="112" fill="#2b2a22"/>
+  <rect x="26" y="188" width="122" height="86" fill="#5E5238"/>
+  <rect x="26" y="188" width="122" height="86" fill="none" stroke="#2b2a22" stroke-width="4"/>
+  <g fill="#E8E0CD">
+    <rect x="36" y="198" width="30" height="36" transform="rotate(-4 51 216)"/>
+    <rect x="74" y="196" width="28" height="30"/>
+    <rect x="108" y="200" width="30" height="38" transform="rotate(5 123 219)"/>
+    <rect x="44" y="240" width="34" height="26" transform="rotate(3 61 253)"/>
+    <rect x="88" y="234" width="26" height="32"/>
+  </g>
+  <g fill="#A34B43"><circle cx="51" cy="200" r="2.5"/><circle cx="88" cy="198" r="2.5"/><circle cx="123" cy="202" r="2.5"/><circle cx="61" cy="242" r="2.5"/><circle cx="101" cy="236" r="2.5"/></g>
+  <g stroke="#8a8370" stroke-width="1.2">
+    <line x1="80" y1="206" x2="96" y2="206"/><line x1="80" y1="212" x2="94" y2="212"/><line x1="94" y1="244" x2="108" y2="244"/><line x1="94" y1="250" x2="106" y2="250"/>
+  </g>
+
+  <!-- Foreground right: table of evidence files -->
+  <polygon points="482,300 628,300 640,316 470,316" fill="#4B5442"/>
+  <rect x="476" y="316" width="158" height="10" fill="#353C30"/>
+  <rect x="486" y="326" width="6" height="34" fill="#2b3026"/><rect x="618" y="326" width="6" height="34" fill="#2b3026"/>
+  <g fill="#E8E0CD" stroke="#b9b096" stroke-width="0.8">
+    <polygon points="496,296 540,296 544,304 492,304"/><polygon points="497,292 541,292 545,300 493,300"/><polygon points="498,288 542,288 546,296 494,296"/>
+  </g>
+  <polygon points="556,298 608,298 612,308 552,308" fill="#D4AA62"/>
+  <polygon points="582,298 610,294 616,306 586,308" fill="#E8E0CD"/>
+  <!-- two people sharing the table -->
+  <g fill="#171A17">
+    <use href="#p" transform="translate(470 352) scale(1.25)"/>
+    <use href="#p" transform="translate(630 352) scale(1.2)"/>
+  </g>
+
+  <rect width="640" height="360" fill="url(#grain)"/>
+</svg>

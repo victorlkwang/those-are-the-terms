@@ -15,6 +15,21 @@ Created by Victor Wang for the University RRR Final Project. It is inspired by *
 
 Open `index.html` in any modern browser (Chrome, Firefox, Safari, or Edge). That's all. Everything is controlled with the mouse, or with **Tab** and **Enter** on the keyboard.
 
+### How a shift flows
+
+1. **Orientation** and **six case files.** Each decision changes your stats and your Employee Status.
+2. **End of shift: eligibility.** The screen shows your final stats and the four decisions. Each decision lists its requirements as MET or NOT MET. All four are always selectable.
+3. **Final decision.** If you choose Repair, you first pick exactly two reforms.
+4. **Illustrated ending.** A full-screen illustration, a short narrative and a closing line. It shows no numbers, and it waits for you to press **Continue**.
+5. **Your shift in review.** Final stats, Employee Status, which requirements you met, a decision timeline, and reflection questions. You can copy a text summary from here.
+6. **Beyond the Desk debrief.**
+
+To replay, use **Restart shift** in the header or the restart button on the review screen. Every playthrough starts from a fresh state.
+
+### Employee Status
+
+The header shows how management currently rates you: **Trusted**, **Active**, **Under Review** or **Flagged**. This is the institution's opinion of you, not a moral score. Compliance raises it and refusal or disclosure lowers it, and every consequence screen includes a short personnel notice. Status never locks or unlocks a final decision, and there is no automatic clearance progression.
+
 ## How to run it from VS Code (optional)
 
 - **Simplest way:** right-click `index.html` in the Explorer, choose **Reveal in Finder** (or **Reveal in File Explorer**), and double-click the file.
@@ -23,7 +38,7 @@ Open `index.html` in any modern browser (Chrome, Firefox, Safari, or Edge). That
 ## How to deploy with GitHub Pages
 
 1. Create a GitHub repository.
-2. Commit the four project files (`index.html`, `style.css`, `game.js`, `README.md`).
+2. Commit the project files (`index.html`, `style.css`, `game.js`, `README.md`) and the `assets/` folder.
 3. Push them to the `main` branch.
 4. Open the repository's **Settings**.
 5. Open **Pages**.
@@ -39,16 +54,19 @@ All story content is in **Part 1: Story Data** at the top of `game.js`. You can 
 |---|---|
 | Starting happiness, credits, evidence, solidarity | `STARTING_STATS` |
 | Rent warning threshold | `RENT_THRESHOLD` |
-| Evidence/solidarity needed for the "broad support" endings | `SUPPORT_THRESHOLD` (default: 3 and 3) |
+| Employee Status labels and ranges | `STATUS_LEVELS`, `STANDING_RANGE` |
+| Per-choice status changes and personnel notices | `standingDelta`, `standingCeiling`, `personnelNotice` on each choice in `CASES` |
+| Ending requirements (thresholds) | `ENDING_RULES` |
 | The three regulations | `REGULATIONS` |
 | The six cases: requests, memos, bulletins, choices, stat effects, consequence text, stamps | `CASES` |
 | Employee 026's private message after Case 03 | `COLLEAGUE_MESSAGE` |
 | Footnotes that appear under the happiness score | `HAPPINESS_FOOTNOTES` |
 | The four final options | `FINAL_OPTIONS` |
 | The repair-stage reforms, plus their outcomes and open questions | `REFORMS` |
-| Ending titles, narratives, closing lines, reflection questions | `ENDINGS` |
-| Personalized ending lines and how variations are chosen | `buildEnding()` in Part 2 |
-| Debrief sections, discussion questions, reading list | `DEBRIEF`, `DISCUSSION_QUESTIONS`, `READINGS`, `FURTHER_CONNECTIONS` |
+| The eight endings: titles, illustration path, alt text, narratives, closing lines, reflections | `ENDINGS` |
+| Shared reflection question on the review screen | `UNIVERSAL_REFLECTION` |
+| How the ending and its explanation are chosen | `evaluateEnding()` and `endingExplanation()` in Part 2 |
+| Debrief sections, discussion questions, reading list | `DEBRIEF`, `DEBRIEF_INCENTIVES`, `DISCUSSION_QUESTIONS`, `READINGS`, `FURTHER_CONNECTIONS` |
 
 Each case choice looks like this:
 
@@ -64,7 +82,43 @@ Each case choice looks like this:
 }
 ```
 
+Each case choice also changes Employee Status. Add these fields to a choice:
+
+```js
+  standingDelta: -2,          // change to hidden standing (clamped to -6..6)
+  standingCeiling: -2,        // optional: standing can't be above this after the choice (used in Case 05)
+  personnelNotice: "Your refusal has been noted in your personnel file."
+```
+
 Colors are CSS custom properties at the top of `style.css`.
+
+### Ending illustrations
+
+There are eight original SVG illustrations in `assets/endings/`, one per ending variant:
+
+| Decision | Requirements met | Requirements not met |
+|---|---|---|
+| Remain | `model-employee.svg` | `reluctant-compliance.svg` |
+| Walk Away | `the-one-who-left.svg` | `cost-of-refusal.svg` |
+| Resist | `growing-movement.svg` | `voice-unheard.svg` |
+| Repair | `terms-not-final.svg` | `unfinished-revolution.svg` |
+
+Each file is self-contained (no external images or fonts), uses a 640×360 viewBox, and contains no text. To swap one, replace the file with your own image using the same name, or change the `image` and `alt` fields of that ending in `ENDINGS`. Always keep the alt text accurate.
+
+### Ending requirements (spoilers)
+
+> Skip this section if you'd like to discover the endings by playing.
+
+Each of the four decisions has a strong and a limited version. You get the strong version only when you meet **every** requirement when you choose. Employee Status has no effect.
+
+| Decision | Requirements for the strong version |
+|---|---|
+| Remain | Happiness ≥ 90 **and** Credits ≥ 70 |
+| Walk Away | Credits ≥ 30 |
+| Resist | Evidence ≥ 3 **and** Solidarity ≥ 3 |
+| Repair | Evidence ≥ 5 **and** Solidarity ≥ 5 |
+
+Thresholds are set in `ENDING_RULES`, and `evaluateEnding()` reads them. The eligibility screen, the ending and the review all use that one evaluator, so they always agree.
 
 ## Educational purpose: the three Rs
 
@@ -72,13 +126,13 @@ Colors are CSS custom properties at the top of `style.css`.
 - **Resistance:** *What can people challenge together?* The game separates private disagreement from preserved evidence, individual objections, and collective action. Evidence and Solidarity only become visible once the player learns they are not alone. Resistance is never promised to win. (Grint, McBay, Ahmed)
 - **Repair:** *What should exist instead?* In the repair stage the player rewrites the rulebook. Ending the confinement is always on the table, and the player has to choose which institutions would stop it from happening again. The ending leaves the future open and names the questions the proposal has not settled. (Camus, Ober, Aristotle)
 
-Some design rules the game follows: there is no morality meter. The happiness score measures only what the institution chooses to count. Compliant choices pay better, because financial insecurity is real. Stamp colors describe administrative status, not ethics. No final option is ever locked.
+Some design rules the game follows: there is no morality meter. The happiness score measures only what the institution chooses to count. Compliant choices pay better, because financial insecurity is real. Stamp colors describe administrative status, not ethics. No final option is ever locked. Requirements only change how strong the outcome is, and Employee Status only shows what the institution rewards.
 
 ## Suggested 10-minute presentation
 
-- **Minute 0–1:** Introduce the game without revealing the twist. ("You've just been hired by a very happy city.")
+- **Minute 0–1:** Introduce the game without revealing the twist or the restricted case. ("You've just been hired by a very happy city.")
 - **Minute 1–5:** Play through the cases with the class. Let the room vote on each decision.
-- **Minute 5–6:** Reveal the final decision and select an ending.
+- **Minute 5–6:** Pause on the end-of-shift eligibility screen. Let the room discuss which requirements they met and vote on the final decision, then show the illustrated ending *before* the shift review stats.
 - **Minute 6–8:** Explain refusal, resistance, and repair using the *Beyond the Desk* screen.
 - **Minute 8–10:** Discuss the ethical dilemmas and course connections, using the three discussion questions on screen and the *Ideas behind the game* panel.
 

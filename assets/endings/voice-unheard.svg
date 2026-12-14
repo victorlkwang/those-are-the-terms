@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
+  <title id="t">A few employees holding a file wait outside a closed government review office.</title>
+  <defs>
+    <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E8BE72" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#E8BE72" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E352B"/>
+      <stop offset="1" stop-color="#161915"/>
+    </linearGradient>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#000" opacity="0.18"/>
+      <circle cx="4.5" cy="4" r="0.5" fill="#fff" opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <!-- Corridor in one-point perspective -->
+  <polygon points="0,0 640,0 372,126 268,126" fill="#1A1E18"/>
+  <polygon points="0,0 268,126 268,214 0,360" fill="#262B23"/>
+  <polygon points="640,0 372,126 372,214 640,360" fill="#2B3127"/>
+  <polygon points="0,360 268,214 372,214 640,360" fill="url(#floor)"/>
+  <!-- floor tiles -->
+  <g stroke="#262b22" stroke-width="1.5">
+    <line x1="320" y1="214" x2="160" y2="360"/><line x1="320" y1="214" x2="480" y2="360"/>
+    <line x1="320" y1="214" x2="20" y2="360"/><line x1="320" y1="214" x2="620" y2="360"/>
+    <line x1="232" y1="234" x2="408" y2="234"/><line x1="176" y1="264" x2="464" y2="264"/><line x1="90" y1="310" x2="550" y2="310"/>
+  </g>
+  <!-- ceiling lights receding (one dark) -->
+  <g fill="#C0C5B8">
+    <polygon points="250,20 390,20 370,34 270,34" opacity="0.55"/>
+    <polygon points="292,96 348,96 344,101 296,101" opacity="0.45"/>
+    <polygon points="304,114 336,114 334,117 306,117" opacity="0.4"/>
+  </g>
+  <polygon points="276,66 364,66 356,74 284,74" fill="#2a2f27"/>
+
+  <!-- Side doors, all closed -->
+  <polygon points="40,70 100,98 100,270 40,302" fill="#1D211A"/>
+  <polygon points="160,126 196,142 196,236 160,252" fill="#1D211A"/>
+  <polygon points="600,70 540,98 540,270 600,302" fill="#22271f"/>
+  <polygon points="474,126 444,140 444,238 474,252" fill="#22271f"/>
+  <g fill="#3a4033"><rect x="88" y="180" width="6" height="8"/><rect x="546" y="180" width="6" height="8"/></g>
+
+  <!-- End wall and the closed review office door -->
+  <rect x="268" y="126" width="104" height="88" fill="#30372D"/>
+  <rect x="298" y="138" width="44" height="76" fill="#191C17"/>
+  <rect x="298" y="138" width="44" height="76" fill="none" stroke="#454D3E" stroke-width="3"/>
+  <rect x="308" y="150" width="24" height="7" fill="#C0C5B8" opacity="0.5"/>
+  <circle cx="335" cy="180" r="2" fill="#77836A"/>
+
+  <!-- Waiting bench with document tray -->
+  <polygon points="392,214 440,206 440,212 392,220" fill="#3a4134"/>
+  <g fill="#2a3026"><rect x="396" y="219" width="3" height="10"/><rect x="434" y="211" width="3" height="10"/></g>
+  <polygon points="406,206 424,203 426,208 408,211" fill="#E8E0CD" opacity="0.7"/>
+
+  <!-- Wall lamp: continued effort -->
+  <circle cx="256" cy="168" r="34" fill="url(#lamp)"/>
+  <rect x="252" y="162" width="8" height="12" fill="#D4AA62"/>
+  <ellipse cx="300" cy="222" rx="40" ry="5" fill="#D4AA62" opacity="0.1"/>
+
+  <!-- Three employees with a thin file -->
+  <g fill="#0f110e">
+    <circle cx="288" cy="176" r="4.5"/><path d="M 282 182 Q 288 179 294 182 L 295 210 L 281 210 Z"/>
+    <circle cx="304" cy="178" r="4.2"/><path d="M 298 183 Q 304 180 310 183 L 311 211 L 297 211 Z"/>
+    <circle cx="276" cy="180" r="4"/><path d="M 271 185 Q 276 182 281 185 L 282 210 L 270 210 Z"/>
+  </g>
+  <rect x="293" y="190" width="9" height="7" fill="#E8E0CD"/>
+
+  <rect width="640" height="360" fill="url(#grain)"/>
+</svg>

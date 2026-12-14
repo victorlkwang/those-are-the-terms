@@ -100,10 +100,10 @@
     <!-- ===== SCREEN: RESTRICTED ACCESS TRANSITION (before Case 05) ===== -->
     <section id="screen-restricted" class="screen screen--restricted" aria-labelledby="restricted-heading" hidden>
       <div class="restricted-card">
-        <p class="restricted-card__label">Access level elevated</p>
+        <p class="restricted-card__label">Restricted document forwarded</p>
         <h1 id="restricted-heading" tabindex="-1">Restricted file 000</h1>
         <hr class="rule rule--red">
-        <p>A case has been forwarded to your desk from outside your usual clearance.</p>
+        <p>A document classified above your usual assignments has been forwarded to your desk for authorization.</p>
         <p>Its contents may not be copied, discussed, or removed from this terminal.</p>
         <button type="button" id="btn-open-restricted" class="btn btn--danger btn--large">Open restricted file</button>
       </div>
@@ -111,7 +111,7 @@
 
     <!-- ===== SCREEN: MAIN GAME (case processing) ===== -->
     <section id="screen-game" class="screen screen--game" aria-labelledby="case-heading" hidden>
-      <p class="restricted-band" id="restricted-band" hidden>Restricted session · Clearance level 4 · Do not copy</p>
+      <p class="restricted-band" id="restricted-band" hidden>Restricted session · Document classification: Top Secret · Do not copy</p>
 
       <header class="gov-header">
         <div class="gov-header__brand">
@@ -121,6 +121,10 @@
             <p class="gov-header__meta">Employee 017 · Junior Administrative Officer</p>
           </div>
         </div>
+        <p class="status-badge status--active" id="status-badge" aria-live="polite">
+          <span class="status-badge__label">Employee status:</span>
+          <span class="status-badge__value" id="status-badge-value">Active</span>
+        </p>
         <div class="gov-header__progress">
           <p id="case-counter" class="case-counter">Case 01 / 06</p>
           <ol class="progress-ticks" id="progress-ticks" aria-hidden="true"></ol>
@@ -145,7 +149,6 @@
             <h2 class="panel__label" id="label-credits">Personal Credits</h2>
             <p class="stat-mid"><span id="stat-credits">40</span> credits <span id="delta-credits" class="delta"></span></p>
             <p class="stat-note" id="rent-note">Rent due this cycle: 35 credits</p>
-            <p class="stat-note">Evaluation: <strong id="stat-evaluation">Probationary</strong></p>
           </section>
 
           <section class="panel panel--records" id="panel-records" aria-labelledby="label-records" hidden>
@@ -205,6 +208,12 @@
             <p class="consequence__text" id="consequence-text"></p>
             <ul class="effects" id="consequence-effects" aria-label="Changes to your records"></ul>
 
+            <div class="personnel-notice" id="personnel-notice">
+              <p class="personnel-notice__head">Personnel notice</p>
+              <p class="personnel-notice__text" id="personnel-notice-text"></p>
+              <p class="personnel-notice__status" id="personnel-notice-status"></p>
+            </div>
+
             <aside class="private-message" id="private-message" aria-labelledby="pm-heading" hidden>
               <p class="private-message__head" id="pm-heading">Private message: Employee 026</p>
               <div id="pm-body" class="private-message__body"></div>
@@ -225,17 +234,18 @@
     <!-- ===== SCREEN: FINAL DECISION ===== -->
     <section id="screen-final" class="screen screen--final" aria-labelledby="final-heading" hidden>
       <div class="final-wrap">
-        <p class="eyebrow">Concord · Department of Public Happiness</p>
-        <h1 id="final-heading" class="final-heading" tabindex="-1">End of shift</h1>
-        <p class="final-sub">Your assigned cases have been processed.</p>
         <div class="final-lines" id="final-lines">
-          <p>You were hired to maintain public happiness.</p>
-          <p>You were given regulations.</p>
-          <p>You were given a salary.</p>
-          <p>You were given a place within a prosperous society.</p>
+          <p>You were hired to maintain public happiness. You were given regulations, a salary, and a place within a prosperous society.</p>
           <p class="final-lines__strong">You were also given a choice.</p>
         </div>
-        <h2 class="final-question">What will you do with what you now know?</h2>
+        <h1 id="final-heading" class="final-heading" tabindex="-1">End of shift — what will you do now?</h1>
+        <p class="final-sub">You may choose any path. Your decisions so far affect what you have the resources and support to accomplish.</p>
+        <div class="snapshot" id="final-snapshot" aria-label="Your records at the end of the shift"></div>
+        <details class="req-help">
+          <summary><span class="req-help__mark" aria-hidden="true">?</span> About these requirements</summary>
+          <p>Each path has a stronger and a more limited outcome. The numbers below show which one your current records would lead to. They do not decide which path you may take, and a stronger outcome is not a morally better one.</p>
+          <p id="requirements-note"></p>
+        </details>
         <div class="final-options" id="final-options"></div>
       </div>
     </section>
@@ -265,6 +275,8 @@
           </section>
         </div>
 
+        <p class="repair-support" id="repair-support"></p>
+
         <fieldset class="reform-picker">
           <legend class="reform-picker__legend">Choose two additional reforms</legend>
           <p class="reform-counter" id="reform-counter" aria-live="polite">Reforms selected: 0 / 2</p>
@@ -277,37 +289,67 @@
       </div>
     </section>
 
-    <!-- ===== SCREEN: ENDING ===== -->
-    <section id="screen-ending" class="screen screen--ending" aria-labelledby="ending-heading" hidden>
-      <article class="ending" id="ending">
-        <header class="ending__head">
-          <p class="eyebrow" id="ending-eyebrow">Final record</p>
-          <h1 id="ending-heading" class="ending__title" tabindex="-1"></h1>
-        </header>
-        <div class="ending__narrative" id="ending-narrative"></div>
-        <div class="ending__extra" id="ending-extra"></div>
-        <p class="ending__line" id="ending-line"></p>
-        <div class="ending__reflection">
-          <p class="section-label">Reflection</p>
-          <p class="ending__question" id="ending-question"></p>
-          <p class="ending__connections" id="ending-connections"></p>
-        </div>
+    <!-- ===== SCREEN: ILLUSTRATED ENDING REVEAL ===== -->
+    <section id="screen-ending" class="screen screen--ending" aria-labelledby="reveal-heading" hidden>
+      <article class="reveal" id="reveal">
+        <p class="reveal__eyebrow" id="reveal-eyebrow">Department of Public Happiness / End of shift</p>
+        <h1 id="reveal-heading" class="reveal__title" tabindex="-1"></h1>
+        <figure class="reveal__frame">
+          <img id="reveal-image" class="reveal__image" width="640" height="360" alt="">
+        </figure>
+        <p class="reveal__narrative" id="reveal-narrative"></p>
+        <p class="reveal__line" id="reveal-line"></p>
+        <button type="button" id="btn-to-review" class="btn btn--primary btn--large">Continue to shift in review</button>
+      </article>
+    </section>
 
-        <section class="review" aria-labelledby="review-heading">
-          <h2 class="review__heading" id="review-heading">Your shift in review</h2>
+    <!-- ===== SCREEN: SHIFT IN REVIEW (statistics & reflection) ===== -->
+    <section id="screen-review" class="screen screen--review" aria-labelledby="review-heading" hidden>
+      <article class="review-wrap">
+        <header class="review-head">
+          <h1 id="review-heading" class="review-heading" tabindex="-1">Your shift in review</h1>
+          <p class="review-subheading" id="review-subheading"></p>
+        </header>
+
+        <section class="review-block" aria-labelledby="review-stats-heading">
+          <h2 class="section-label section-label--light" id="review-stats-heading">Statistics</h2>
           <div class="review__stats" id="review-stats"></div>
-          <p class="review__note">This was the government's measurement of success. It was never a complete measurement of human well-being.</p>
-          <table class="timeline">
-            <caption class="sr-only">Your decisions in each case</caption>
-            <thead><tr><th scope="col">No.</th><th scope="col">Case</th><th scope="col">Your decision</th></tr></thead>
-            <tbody id="review-timeline"></tbody>
-          </table>
+          <p class="review-personnel" id="review-personnel">
+            <span class="review-personnel__label">Department assessment at end of shift · Employee status:</span>
+            <span class="review-personnel__value" id="review-personnel-value"></span>
+          </p>
+        </section>
+
+        <section class="review-block" aria-labelledby="review-outcome-heading">
+          <h2 class="section-label section-label--light" id="review-outcome-heading">How your ending was decided</h2>
+          <p class="review-decision" id="review-decision"></p>
+          <div class="req-rows req-rows--review" id="review-requirements"></div>
+          <div class="review-explanation" id="review-explanation"></div>
+          <p class="review-disclaimer">These thresholds are simplified educational mechanics. They are not mathematical laws governing real-world change.</p>
+        </section>
+
+        <section class="review-block" id="review-reforms" aria-labelledby="review-reforms-heading" hidden>
+          <h2 class="section-label section-label--light" id="review-reforms-heading">Your proposed social contract</h2>
+          <p class="review-reforms__note">These are proposed changes, not completed achievements.</p>
+          <ul class="review-reform-list" id="review-reform-list"></ul>
+        </section>
+
+        <section class="review-block" aria-labelledby="review-timeline-heading">
+          <h2 class="section-label section-label--light" id="review-timeline-heading">Decisions and employee status</h2>
+          <ol class="timeline-list" id="review-timeline"></ol>
+        </section>
+
+        <section class="review-reflect" aria-labelledby="review-reflect-heading">
+          <h2 class="section-label section-label--light" id="review-reflect-heading">Reflection</h2>
+          <p class="review-reflect__question" id="review-reflection"></p>
+          <p class="review-reflect__universal" id="review-universal"></p>
+          <p class="review-reflect__connections" id="review-connections"></p>
         </section>
 
         <div class="ending__actions">
-          <button type="button" id="btn-to-debrief" class="btn btn--primary btn--large">Continue to debrief</button>
+          <button type="button" id="btn-to-debrief" class="btn btn--primary btn--large">Continue to Beyond the Desk</button>
           <button type="button" id="btn-copy-summary" class="btn btn--ghost">Copy my shift summary</button>
-          <button type="button" id="btn-restart-ending" class="btn btn--ghost">Restart</button>
+          <button type="button" id="btn-restart-review" class="btn btn--ghost">Restart</button>
         </div>
         <p class="copy-status" id="copy-status" role="status"></p>
       </article>
@@ -321,6 +363,7 @@
         <p class="debrief-intro">A society's rules may explain our actions, but they do not automatically justify them.</p>
 
         <div class="debrief-columns" id="debrief-columns"></div>
+        <section class="debrief-incentives" id="debrief-incentives" aria-label="Institutional incentives"></section>
 
         <p class="debrief-statement">The most important decision was not whether you followed the rules. It was whether you believed the rules could be changed.</p>
 
