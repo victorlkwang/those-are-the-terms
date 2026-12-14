@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
-  <title id="t">An employee in a newly appointed government office overlooks Concord while a closed archive cabinet remains in shadow.</title>
+  <title id="t">An employee in a new government office overlooks prosperous Concord while, at street level below, utility workers maintain its pipes and cables.</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#D4AA62"/>
@@ -48,11 +48,19 @@
     <rect x="270" y="172" width="5" height="6"/><rect x="282" y="188" width="5" height="6"/><rect x="352" y="172" width="5" height="6"/><rect x="364" y="188" width="5" height="6"/>
   </g>
   <!-- Orderly public square -->
-  <rect x="196" y="222" width="248" height="16" fill="#A9B494"/>
+  <rect x="196" y="198" width="248" height="10" fill="#A9B494"/>
   <g fill="#5E6B52">
-    <circle cx="214" cy="222" r="5"/><circle cx="238" cy="222" r="5"/><circle cx="262" cy="222" r="5"/><circle cx="286" cy="222" r="5"/>
-    <circle cx="354" cy="222" r="5"/><circle cx="378" cy="222" r="5"/><circle cx="402" cy="222" r="5"/><circle cx="426" cy="222" r="5"/>
+    <circle cx="214" cy="198" r="4"/><circle cx="238" cy="198" r="4"/><circle cx="262" cy="198" r="4"/><circle cx="286" cy="198" r="4"/>
+    <circle cx="354" cy="198" r="4"/><circle cx="378" cy="198" r="4"/><circle cx="402" cy="198" r="4"/><circle cx="426" cy="198" r="4"/>
   </g>
+  <!-- Below the square: an open utility trench and the workers maintaining it -->
+  <rect x="196" y="208" width="248" height="30" fill="#3A4233"/>
+  <rect x="196" y="208" width="248" height="3" fill="#2a2f26"/>
+  <rect x="196" y="229" width="248" height="5" fill="#6b5a3a"/>
+  <g stroke="#3b3428" stroke-width="1.2"><line x1="250" y1="229" x2="250" y2="234"/><line x1="374" y1="229" x2="374" y2="234"/><line x1="410" y1="229" x2="410" y2="234"/></g>
+  <g stroke="#D4AA62" stroke-width="1.5" fill="none"><path d="M 196 220 Q 214 216 232 221 T 268 219"/></g>
+  <g fill="#171A17"><circle cx="226" cy="214" r="3.6"/><rect x="221.5" y="218" width="9" height="11" rx="2"/></g><g fill="#C9772E"><path d="M 221.8 213.2 A 4.2 4.2 0 0 1 230.2 213.2 Z"/><rect x="221" y="212.8" width="10" height="1.6"/></g><rect x="221.5" y="222" width="9" height="2.2" fill="#E3D58C"/><g fill="#171A17"><circle cx="260" cy="217" r="3.6"/><path d="M 251 229 L 251 221 Q 256 216 263 220 L 260 229 Z"/></g><g fill="#C9772E"><path d="M 255.8 216.2 A 4.2 4.2 0 0 1 264.2 216.2 Z"/><rect x="255" y="215.8" width="10" height="1.6"/></g><rect x="251.5" y="222" width="9" height="2.2" fill="#E3D58C"/><g fill="#171A17"><circle cx="396" cy="217" r="3.6"/><path d="M 387 229 L 387 221 Q 392 216 399 220 L 396 229 Z"/></g><g fill="#C9772E"><path d="M 391.8 216.2 A 4.2 4.2 0 0 1 400.2 216.2 Z"/><rect x="391" y="215.8" width="10" height="1.6"/></g><rect x="387.5" y="222" width="9" height="2.2" fill="#E3D58C"/><g fill="#171A17"><circle cx="420" cy="214" r="3.6"/><rect x="415.5" y="218" width="9" height="11" rx="2"/></g><g fill="#C9772E"><path d="M 415.8 213.2 A 4.2 4.2 0 0 1 424.2 213.2 Z"/><rect x="415" y="212.8" width="10" height="1.6"/></g><rect x="415.5" y="222" width="9" height="2.2" fill="#E3D58C"/>
+  <circle cx="404" cy="222" r="3" fill="#F2E7CB" opacity="0.8"/>
   <!-- Window frame -->
   <g fill="none" stroke="#171A17">
     <rect x="196" y="48" width="248" height="190" stroke-width="8"/>

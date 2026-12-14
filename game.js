@@ -58,8 +58,8 @@ const RESTRICTED_BULLETIN = "Bulletin suspended. Restricted session in progress.
 /* Footnotes that appear under the happiness score as the player learns more.
    Key = number of cases processed before the note appears. */
 const HAPPINESS_FOOTNOTES = {
-  4: "Excludes unresolved complaints, exhaustion reports, and restricted categories.",
-  5: "Excludes unresolved complaints, exhaustion reports, and restricted categories. Subject 000 is not counted."
+  4: "Excludes unresolved complaints and restricted residents.",
+  5: "Excludes unresolved complaints and restricted residents. Essential service participants are not counted."
 };
 
 /*
@@ -85,6 +85,7 @@ const CASES = [
     meta: [{ label: "Priority", value: "Standard" }],
     request: [
       "The Concord Festival needs funding for decorations and performances. Nearly every resident attended last year.",
+      "Municipal infrastructure and essential service costs remain below projected expenditure, allowing additional funds to be allocated toward public celebrations.",
       "The Eastgate Clinic needs funding to replace aging diagnostic equipment.",
       "The budget cannot cover both."
     ],
@@ -143,6 +144,7 @@ const CASES = [
     ],
     memo: [
       "Productivity targets require continued overtime.",
+      "Municipal departments are expected to maintain productivity levels comparable to those achieved by the Essential Service Program.",
       "Temporary personal inconvenience serves long-term collective prosperity."
     ],
     bulletin: "Productivity is a shared responsibility.",
@@ -192,11 +194,13 @@ const CASES = [
     meta: [{ label: "Previous filings", value: "4 (all closed)" }],
     request: [
       "A resident reports water damage, failing heat, and exposed wiring in public housing.",
-      "Earlier complaints were ignored, and neighbors have the same problems. They request an independent inspection."
+      "Earlier complaints were ignored, and neighbors have the same problems. They also report overcrowding and unsafe conditions in nearby municipal residential facilities.",
+      "They request an independent inspection."
     ],
     memo: [
       "Repeated complaints could undermine confidence in public housing.",
-      "Citizen 2841 is a known source of administrative disruption. Close the complaint."
+      "Citizen 2841 is a known source of administrative disruption. Close the complaint.",
+      "Complaints concerning restricted facilities must be referred to the appropriate administrative authority."
     ],
     bulletin: "Public confidence remains a departmental priority.",
     revealsRecords: true,
@@ -247,11 +251,12 @@ const CASES = [
     meta: [{ label: "Headline figure", value: "Public happiness: 94%" }],
     request: [
       "The annual happiness report is ready to publish.",
-      "Its data excludes housing complaints, exhaustion reports, and residents in restricted categories.",
+      "Its data excludes unresolved workplace and housing complaints, residents under restricted administrative classifications, and participants in designated essential service arrangements.",
       "Your signature is required."
     ],
     memo: [
       "The report exists to communicate Concord's success.",
+      "Restricted residents are not included in standard public satisfaction assessments. Their administrative classification falls outside the scope of the annual happiness report.",
       "Your job is to certify it. The methodology is senior management's responsibility."
     ],
     bulletin: "Official figures confirm continued success.",
@@ -293,64 +298,84 @@ const CASES = [
   },
   {
     id: "DPH-000",
-    title: "Restricted File 000",
-    shortTitle: "Restricted File",
-    classification: "Top Secret",
-    applicant: "Subject 000 (forwarded)",
+    title: "The Cost of Prosperity",
+    shortTitle: "Cost of Prosperity",
+    classification: "Top Secret — Restricted Access",
+    applicant: "Resident 084",
     requestLabel: "Document",
-    documentTitle: "Foundational Stability Agreement",
+    documentTitle: "Application for Release from Essential Service",
     restricted: true,
     meta: [
-      { label: "Restricted individual", value: "Subject 000" },
-      { label: "Age classification", value: "Minor" },
-      { label: "Location", value: "Municipal Sublevel" }
+      { label: "Program", value: "Essential Service Program" },
+      { label: "Employment duration", value: "18 years" },
+      { label: "Request", value: "Termination of compulsory service" },
+      { label: "Citizenship classification", value: "Restricted resident" },
+      { label: "Public happiness census", value: "Excluded" }
     ],
     request: [
-      "Concord's foundational agreement requires one individual to stay confined. It has lasted for generations. Officials say changing it could end the city's prosperity.",
-      "Subject 000 has requested medical attention and human contact.",
+      "Resident 084 requests release from the Essential Service Program after eighteen years of continuous municipal employment.",
+      "The applicant reports deteriorating health, prolonged working hours, and no right to choose where they live or work. Previous applications were denied due to operational requirements.",
+      "Concord's sanitation, transportation, electricity, and water systems rely significantly on workers under compulsory employment. These workers are excluded from official happiness calculations and cannot independently end their service.",
       "Your authorization is required."
     ],
+    assessment: {
+      title: "Confidential economic assessment",
+      intro: "The program provides infrastructure services at substantially reduced labor costs. Moving to voluntary, fairly paid employment would require major budget changes. Projected consequences:",
+      items: [
+        "Increased taxation",
+        "Higher public service costs",
+        "Less funding for celebrations and other discretionary programs",
+        "Temporary infrastructure disruptions",
+        "Lower short-term productivity"
+      ],
+      note: "These are government projections, not guaranteed outcomes."
+    },
     memo: [
-      "You did not create the foundational agreement. You only administer it.",
-      "Consider the welfare of the whole city."
+      "The Essential Service Program was established to protect Concord during a period of economic instability. Its continuation has become necessary to maintain the standard of living enjoyed by our citizens.",
+      "Authorizing individual release may establish a precedent affecting other program participants.",
+      "You are not responsible for establishing the program. You are responsible only for administering it.",
+      "The welfare of the entire population must be considered."
     ],
     memoFinal: "These are the terms.",
-    bulletin: "Foundational agreements are not open to interpretation.",
+    bulletin: "Essential services remain reliable and affordable.",
     choices: [
       {
-        label: "Deny the request",
-        summary: "Denied the request",
+        label: "Deny release",
+        description: "Maintain existing service arrangements and protect municipal operating costs.",
+        summary: "Denied release",
         effects: { happiness: 4, credits: 15, evidence: 0, solidarity: 0 },
-        consequence: "The request is denied. The agreement holds. Another case correctly processed.",
-        stamp: "Denied",
+        consequence: "Resident 084's application is denied, and they remain in compulsory service. The department records continued operational stability and commends your adherence to procedure.",
+        stamp: "Release denied",
         tone: "red",
         category: "compliance",
         standingDelta: 2,
-        personnelNotice: "Agreement compliance recorded."
+        personnelNotice: "Your commitment to institutional stability has been noted."
       },
       {
-        label: "Authorize emergency assistance",
-        summary: "Authorized emergency assistance",
+        label: "Authorize individual release",
+        description: "Approve the applicant's release without changing the broader program.",
+        summary: "Authorized individual release",
         effects: { happiness: -8, credits: -10, evidence: 0, solidarity: 1 },
-        consequence: "A doctor is sent below and a visit is scheduled. Management flags your decision. The confinement continues.",
-        stamp: "Limited approval",
+        consequence: "Resident 084 is authorized to leave compulsory service. The department must arrange replacement staffing and refers your decision for review. Other participants remain bound by the regulations. Several colleagues privately express support.",
+        stamp: "Release authorized",
         tone: "green",
         category: "care",
         standingDelta: -2,
         standingCeiling: -2,
-        personnelNotice: "Unauthorized exception referred for personnel review."
+        personnelNotice: "Your authorization has established an unauthorized administrative precedent. Your conduct is under review."
       },
       {
-        label: "Preserve the file and demand a review",
-        summary: "Preserved the file, demanded a review",
+        label: "Challenge the program",
+        description: "Preserve the program records and request an independent institutional review.",
+        summary: "Challenged the program",
         effects: { happiness: -4, credits: -5, evidence: 2, solidarity: 1 },
-        consequence: "You preserve the file and formally challenge the agreement. The confinement continues, but it is no longer uncontested.",
-        stamp: "Review demanded",
+        consequence: "You preserve the employment records, rejected release applications, and economic assessment. An official challenge to the program enters the record. Resident 084's application stays unresolved pending review. Other employees begin voicing concerns.",
+        stamp: "Program challenged",
         tone: "amber",
         category: "challenge",
         standingDelta: -3,
         standingCeiling: -4,
-        personnelNotice: "Foundational agreement challenge flagged for investigation."
+        personnelNotice: "Your challenge concerns a foundational municipal arrangement. Your activity has been flagged for further investigation."
       }
     ]
   },
@@ -364,12 +389,14 @@ const CASES = [
     documentTitle: "Petition for a Transparent Civic Review",
     meta: [{ label: "Signatures so far", value: "11 employees" }],
     request: [
-      "Several employees are questioning the foundational agreement. They say the happiness index ignores the people who pay for the city's prosperity.",
-      "They are requesting a transparent civic review and ask whether you will support it."
+      "Several employees have discovered how Essential Service Program participants live and work. They say the happiness index conceals the people whose labor sustains Concord's prosperity.",
+      "They request an independent investigation into compulsory employment, publication of the program's real conditions, recognition of restricted residents' rights, and public discussion of a transition to voluntary, fairly paid work.",
+      "They ask whether you will support their collective request."
     ],
     memo: [
+      "The Essential Service Program is a longstanding component of Concord's municipal infrastructure.",
       "Personal opinions are permitted. Coordinated challenges may lead to professional review.",
-      "Continued employment depends on appropriate conduct."
+      "Changes to essential services could affect every citizen. Continued employment depends on appropriate conduct."
     ],
     bulletin: "Your cooperation is appreciated.",
     choices: [
@@ -432,28 +459,28 @@ const FINAL_OPTIONS = [
     id: "remain",
     number: "Option 1",
     title: "Remain",
-    description: "Keep your job and the city's stability, whatever your doubts.",
+    description: "Keep your position and financial security, accepting that Concord's prosperity still depends on compulsory labor.",
     canStill: "You can still remain with the department."
   },
   {
     id: "walk",
     number: "Option 2",
     title: "Walk away",
-    description: "Resign. You stop authorizing the agreement, but it continues without you.",
+    description: "Resign from administering the Essential Service Program. An act of conscience, but the program may continue without you.",
     canStill: "You can still resign."
   },
   {
     id: "resist",
     number: "Option 3",
     title: "Resist",
-    description: "Stay and join a collective challenge to the agreement. The outcome is uncertain.",
+    description: "Join a collective challenge to expose the program and demand accountability. Success depends on your evidence and relationships.",
     canStill: "You can still join the challenge."
   },
   {
     id: "repair",
     number: "Option 4",
     title: "Repair",
-    description: "Propose a new arrangement that protects vulnerable citizens.",
+    description: "Propose essential services without compulsory labor. This means rethinking Concord's budget, employment, citizenship, and institutions.",
     canStill: "You can still submit a proposal."
   }
 ];
@@ -481,42 +508,40 @@ const REQUIREMENTS_NOTE = "These are simplified game rules, not laws of real-wor
 /* Repair stage: the baseline proposal is always included; the player picks two of these. */
 const REFORMS = [
   {
-    id: "accountability",
+    id: "fair-labor",
     number: "Reform 01",
-    title: "Independent accountability",
-    text: "Complaints go to independent reviewers, not the department being criticized.",
-    purpose: "No institution investigates itself.",
-    outcome: "Complaints like Citizen 2841's would get outside review.",
-    question: "Who appoints the reviewers?"
+    title: "Fair labor and public funding",
+    text: "Fair wages, reasonable hours, and voluntary employment for essential service workers, paid for by reallocated spending and higher public contributions.",
+    tradeoff: "Citizens may face higher taxes or less discretionary spending."
   },
   {
-    id: "dissent",
+    id: "citizenship",
     number: "Reform 02",
-    title: "Protected dissent",
-    text: "Protect anyone who raises ethical concerns from retaliation.",
-    purpose: "Make speaking up less costly.",
-    outcome: "Employees like 026 could speak up without risking their rent.",
-    question: "Who enforces it against the powerful?"
+    title: "Universal citizenship",
+    text: "Remove restricted classifications. Guarantee equal legal protection, freedom of movement, and a voice in public decisions.",
+    tradeoff: "The city must expand access to public services and institutions."
+  },
+  {
+    id: "accountability",
+    number: "Reform 03",
+    title: "Independent accountability and protected dissent",
+    text: "Independent oversight of municipal employment, and protection for anyone who reports institutional wrongdoing.",
+    tradeoff: "Government faces more scrutiny, and some processes take longer."
   },
   {
     id: "deliberation",
-    number: "Reform 03",
-    title: "Public deliberation",
-    text: "Create a civic assembly that includes the people affected by decisions.",
-    purpose: "Let citizens shape the rules they live under.",
-    outcome: "Those who were never counted would help write the rules.",
-    question: "Who speaks for Subject 000?"
-  },
-  {
-    id: "redefine",
     number: "Reform 04",
-    title: "Redefine public happiness",
-    text: "Replace the single happiness index with measures of health, safety, work, rights, and vulnerable residents.",
-    purpose: "Stop one number from hiding suffering.",
-    outcome: "The city would publish what Concord costs, not just how it feels.",
-    question: "Who decides what counts next time?"
+    title: "Public deliberation and redefined happiness",
+    text: "Include affected workers and residents in decisions about the city's future, and replace the happiness index with broader measures of health, safety, rights, and working conditions.",
+    tradeoff: "Official performance may look worse at first, because excluded experiences now count."
   }
 ];
+
+/* The baseline reform, always included in the repair proposal. */
+const BASELINE_REFORM = {
+  title: "End compulsory employment",
+  text: "Dismantle compulsory employment and move Essential Service Program participants to voluntary work, freedom of movement, fair pay, and equal legal protection."
+};
 
 const REQUIRED_REFORMS = 2;
 
@@ -529,15 +554,15 @@ const ENDINGS = {
     eyebrow: "Personnel record · Promotion approved",
     title: "The Model Employee",
     image: "assets/endings/model-employee.svg",
-    alt: "An employee in a newly appointed government office overlooks Concord while a closed archive cabinet remains in shadow.",
+    alt: "An employee in a new government office overlooks prosperous Concord while, at street level below, utility workers maintain its pipes and cables.",
     narrative: (snap) => {
-      let text = "You are promoted: a better office, better pay. Concord announces continued prosperity, and the agreement stays in place. Tomorrow, the decisions that reached your desk will be made under your supervision.";
+      let text = "You are promoted for maintaining institutional stability. Concord keeps providing inexpensive public services through the Essential Service Program. Your new office overlooks a prosperous city. The people maintaining that prosperity remain largely invisible.";
       if (snap.standing < STATUS_LEVELS[1].min) text += " Your earlier conduct stays on file; the numbers outweighed it.";
       return text;
     },
-    closingLine: "Your shift is over. Your responsibility is not.",
+    closingLine: "The city continues to prosper. The terms remain unchanged.",
     reflection: "Does advancement within a system remove responsibility for the decisions that sustain it?",
-    connections: "Fromm, Collins, Grint, and Omelas."
+    connections: "Collins, Grint, Smith, and Le Guin."
   },
   "reluctant-compliance": {
     action: "remain",
@@ -546,23 +571,16 @@ const ENDINGS = {
     title: "Reluctant Compliance",
     image: "assets/endings/reluctant-compliance.svg",
     alt: "An employee sits alone at a cramped office desk with a new case file waiting under a dim lamp.",
-    narrative: (snap, evaluation) => {
-      const missing = evaluation.checks.filter((c) => !c.met).map((c) => c.stat);
-      let middle;
-      if (missing.includes("credits") && missing.includes("happiness")) {
-        middle = "Your money is still tight, and the figures missed their targets.";
-      } else if (missing.includes("credits")) {
-        middle = "Your money is still tight.";
-      } else {
-        middle = "Your pay is secure, but the figures missed their targets.";
-      }
-      let text = "You stay, but your record does not earn the department's top rewards. " + middle;
-      if (snap.status === "Under review" || snap.status === "Flagged") text += " Your personnel file stays open.";
-      return text + " The agreement continues. Your next case is waiting.";
+    narrative: (snap) => {
+      const scrutiny = snap.status === "Under review" || snap.status === "Flagged";
+      return (scrutiny
+        ? "You keep your position but remain under administrative scrutiny."
+        : "You keep your position, but your record earns none of the department's top rewards.") +
+        " Your concerns have not disappeared, yet you keep processing requests under the same employment arrangements.";
     },
-    closingLine: "The work continues. So does the question.",
+    closingLine: "You questioned the system, but you continue to sustain it.",
     reflection: "What makes remaining inside an institution an easier choice than challenging it?",
-    connections: "Fromm, Collins, We Are All Very Anxious, and Omelas."
+    connections: "Collins, Rooney, We Are All Very Anxious, and Le Guin."
   },
   "the-one-who-left": {
     action: "walk",
@@ -571,10 +589,10 @@ const ENDINGS = {
     title: "The One Who Left",
     image: "assets/endings/the-one-who-left.svg",
     alt: "A lone person carrying a small suitcase walks through Concord's open gate toward the dawn, leaving the city behind.",
-    narrative: "You resign. Your savings give you a cushion to start over. The city looks for your replacement. The agreement remains, but you no longer take part in it.",
+    narrative: "You resign with enough savings to begin a new life. You will no longer authorize decisions about compulsory employment. The department recruits a replacement, and the program continues.",
     closingLine: "You refused the terms. The terms remain.",
     reflection: "What does walking away achieve, and what does it leave unresolved?",
-    connections: "Omelas, Fromm, McBay, and Camus."
+    connections: "Le Guin, Fromm, McBay, and Camus."
   },
   "cost-of-refusal": {
     action: "walk",
@@ -583,22 +601,22 @@ const ENDINGS = {
     title: "The Cost of Refusal",
     image: "assets/endings/cost-of-refusal.svg",
     alt: "A former employee waits at a quiet roadside shelter with a small bag as Concord's lights shine in the distance.",
-    narrative: "You resign with little money saved. The department simply hires someone else. Life outside will be hard. Your refusal matters, even though the agreement stands.",
-    closingLine: "Freedom to refuse is not freedom from consequences.",
+    narrative: "You resign despite limited financial security. You have withdrawn your participation, but you now face serious economic uncertainty. The Essential Service Program remains in operation.",
+    closingLine: "Freedom and security do not always arrive together.",
     reflection: "How does financial insecurity affect someone's practical ability to refuse?",
-    connections: "Omelas, Fromm, We Are All Very Anxious, and McBay."
+    connections: "Le Guin, Fromm, We Are All Very Anxious, and McBay."
   },
   "growing-movement": {
     action: "resist",
     variant: "strong",
-    eyebrow: "Civic record · Independent review authorized",
+    eyebrow: "Civic record · Independent investigation authorized",
     title: "A Growing Movement",
     image: "assets/endings/growing-movement.svg",
-    alt: "Residents and employees gather peacefully outside Concord's municipal building with shared documentation.",
-    narrative: "Your evidence and allies carry the collective request into public view. An independent review is authorized, and citizens start questioning Concord's happiness. The agreement still stands, but it is no longer beyond scrutiny.",
-    closingLine: "A system depends on the people who sustain it.",
+    alt: "Residents, employees and essential service workers in safety vests gather peacefully outside Concord's municipal building with shared documentation.",
+    narrative: "Your documented evidence and collective relationships draw broad public attention. An independent investigation into compulsory employment is authorized, and citizens begin questioning the true cost of Concord's prosperity. The program has not yet been dismantled.",
+    closingLine: "What was once hidden can no longer be ignored.",
     reflection: "What makes collective resistance different from individual disagreement?",
-    connections: "McBay, Grint, Ahmed, and 99%: The Occupy Wall Street Collaborative Film."
+    connections: "McBay, Grint, Ahmed, and Smith."
   },
   "voice-unheard": {
     action: "resist",
@@ -608,11 +626,11 @@ const ENDINGS = {
     image: "assets/endings/voice-unheard.svg",
     alt: "A few employees holding a file wait outside a closed government review office.",
     narrative: (snap, evaluation) =>
-      "Your request is recorded, but without enough " + missingSupportPhrase(evaluation) +
-      ", it cannot win an independent review. Management calls it a minor dispute. Some colleagues stay committed. The challenge has begun; its future is uncertain.",
-    closingLine: "Being heard and being answered are not the same.",
+      "Your challenge enters the official record, but without enough " + missingSupportPhrase(evaluation) +
+      ", it receives little institutional support. The department treats the objections as isolated administrative concerns. Some workers and employees keep raising questions, but the program remains largely unchanged.",
+    closingLine: "Speaking out matters, but being heard requires more.",
     reflection: "What kinds of evidence and collective support make institutional objections harder to dismiss?",
-    connections: "McBay, Grint, Ahmed, and 99%: The Occupy Wall Street Collaborative Film."
+    connections: "Ahmed, McBay, Grint, and 99%: The Occupy Wall Street Collaborative Film."
   },
   "terms-not-final": {
     action: "repair",
@@ -620,11 +638,11 @@ const ENDINGS = {
     eyebrow: "Civic record · Proposal under public deliberation",
     title: "The Terms Are Not Final",
     image: "assets/endings/terms-not-final.svg",
-    alt: "Citizens and employees gather around an open social contract in a sunlit public assembly room.",
-    narrative: "Backed by evidence and broad support, your proposal to end the agreement reaches a civic review. Citizens debate what should replace it, including your reforms. The agreement has been challenged; the child's future is still unresolved.",
+    alt: "Essential service workers and citizens gather around an open social contract in a sunlit civic assembly, with a city infrastructure plan on the wall behind them.",
+    narrative: "Your evidence, collective support, and reforms give public deliberation a credible foundation. Concord begins discussing a transition away from compulsory employment. Citizens must reconsider taxes, public spending, labor conditions, and what collective prosperity means. The transition will not be easy, but a different system has become possible.",
     closingLine: "A better society is not discovered. It is built.",
     reflection: "What should a society build so its prosperity does not depend on hidden suffering?",
-    connections: "Camus, Ober, Aristotle, Finn, and Omelas."
+    connections: "Camus, Ober, 13th, and Le Guin."
   },
   "unfinished-revolution": {
     action: "repair",
@@ -634,11 +652,11 @@ const ENDINGS = {
     image: "assets/endings/unfinished-revolution.svg",
     alt: "A small group works on an unfinished civic plan while empty chairs surround the table and the old city remains outside.",
     narrative: (snap, evaluation) =>
-      "You propose ending the agreement and adding new protections. Without enough " + missingSupportPhrase(evaluation) +
-      ", it may never take effect. Still, it is on the public record as a starting point. A different Concord has been imagined, not yet built.",
-    closingLine: "A new set of terms is only the beginning.",
+      "You propose replacing compulsory employment with a more equitable arrangement. Without enough " + missingSupportPhrase(evaluation) +
+      ", the proposal has little immediate effect. Your reforms remain a foundation for future organizing and institutional change.",
+    closingLine: "Imagining an alternative is a beginning, not an ending.",
     reflection: "What would it take to turn a good proposal into lasting institutional change?",
-    connections: "Camus, Ober, Aristotle, Finn, and Omelas."
+    connections: "Camus, Ober, Smith, and Le Guin."
   }
 };
 
@@ -664,7 +682,7 @@ const DEBRIEF = [
       "Resistance means actively confronting what causes harm, moving from private disagreement to a documented, collective challenge."
     ],
     mechanic: "Evidence and solidarity built the challenge. Your status showed how whoever raises a problem becomes the one under scrutiny.",
-    connect: "Keith Grint · Aric McBay · Sara Ahmed"
+    connect: "Keith Grint · Aric McBay · Sara Ahmed · Walker C. Smith"
   },
   {
     id: "repair",
@@ -673,7 +691,7 @@ const DEBRIEF = [
     paragraphs: [
       "Repair means changing the conditions that let injustice continue. It takes imagination, accountability, and participation."
     ],
-    mechanic: "Opposing the agreement is not the same as building a supported alternative.",
+    mechanic: "Opposing the program is not the same as building, and paying for, a supported alternative.",
     connect: "Albert Camus · Josiah Ober · Aristotle"
   }
 ];
@@ -684,26 +702,39 @@ const DEBRIEF_INCENTIVES = {
   connect: "David Rooney · Institute for Precarious Consciousness · Frank C. Collins"
 };
 
+/* How the game adapts its literary inspiration. Shown on the debrief screen. */
+const INSPIRATION = {
+  title: "About the inspiration",
+  text: "In Le Guin's story, a city's happiness depends on the misery of one child locked away. Concord translates that dilemma into a realistic arrangement: one population's prosperity built on another's compulsory labor, kept out of the official numbers.",
+  connect: "Ursula K. Le Guin · 13th"
+};
+
+const CLOSING_QUESTION = "Would you give up some of your own prosperity so that others could live freely?";
+
 const DISCUSSION_QUESTIONS = [
-  "When did you start doubting the city's definition of happiness?",
-  "Did money or consequences shape any of your decisions?",
-  "Is walking away enough, or does responsibility mean staying to change things?"
+  "Would you accept higher taxes or fewer public benefits if it meant ending compulsory labor?",
+  "Does a high public happiness score mean anything if the people experiencing the greatest suffering are excluded from it?",
+  "Is helping one individual sufficient when the system continues exploiting others?",
+  "Does refusing participation remove our responsibility for an injustice that continues without us?",
+  "What would a successful transition away from compulsory labor require?"
 ];
 
 const READINGS = [
-  { author: "Ursula K. Le Guin", work: "The Ones Who Walk Away from Omelas", idea: "The relationship between collective prosperity and hidden suffering." },
+  { author: "Ursula K. Le Guin", work: "The Ones Who Walk Away from Omelas", idea: "Concord's prosperity depends on suffering its citizens are encouraged to overlook." },
+  { author: "David Rooney", work: "About Time", idea: "Control over workers' schedules and everyday lives becomes a form of institutional authority." },
+  { author: "Institute for Precarious Consciousness", work: "We Are All Very Anxious", idea: "Financial insecurity makes it hard for workers and government employees alike to refuse." },
+  { author: "Sara Ahmed", work: "Living a Feminist Life", idea: "People who expose institutional problems may themselves be classified as disruptive." },
+  { author: "Frank C. Collins", work: "The Moral Dilemma of the American Scientist", idea: "Professional responsibility cannot simply be handed to supervisors or institutions." },
+  { author: "Keith Grint", work: "Mutiny and Leadership", idea: "Institutional authority depends on the continued cooperation of ordinary people." },
+  { author: "Aric McBay", work: "Full Spectrum Resistance", idea: "Recognizing injustice is different from collectively challenging what sustains it." },
+  { author: "Walker C. Smith", work: "Sabotage: Its History, Philosophy & Function", idea: "Economic power depends on workers' labor, which institutions can obscure." },
   { author: "Erich Fromm", work: "On Disobedience", idea: "Independent judgment and principled refusal." },
-  { author: "Sara Ahmed", work: "Living a Feminist Life", idea: "Recognizing structural injustice and becoming the problem by exposing it." },
-  { author: "Frank C. Collins", work: "The Moral Dilemma of the American Scientist", idea: "Professional and institutional responsibility." },
-  { author: "Keith Grint", work: "Mutiny and Leadership", idea: "Authority's dependence on compliance." },
-  { author: "Aric McBay", work: "Full Spectrum Resistance", idea: "The distinction between disagreement and active resistance." },
-  { author: "Institute for Precarious Consciousness", work: "We Are All Very Anxious", idea: "Insecurity as a barrier to participation." },
-  { author: "David Rooney", work: "About Time", idea: "The relationship between timekeeping, order, and authority." },
-  { author: "Albert Camus", work: "Art and Revolt", idea: "Resistance as both refusal and creation." },
-  { author: "Josiah Ober", work: "Political Animals Revisited", idea: "Collective action and institutional design." }
+  { author: "Albert Camus", work: "Art and Revolt", idea: "Meaningful repair means creating alternative institutions, not only rejecting old ones." },
+  { author: "Josiah Ober", work: "Political Animals Revisited", idea: "Collective action and the design of new institutions." }
 ];
 
 const FURTHER_CONNECTIONS = [
+  { work: "13th", idea: "Administrative and legal classifications can exclude certain populations from rights others enjoy." },
   { work: "99%: The Occupy Wall Street Collaborative Film", idea: "How collective action turns private grievances into a public question." },
   { work: "Accomplices Not Allies", idea: "The difference between sympathizing with people at risk and sharing that risk." },
   { work: "James Loewen, Lies My Teacher Told Me", idea: "How official accounts leave out what is uncomfortable to remember, much like the happiness report." }
@@ -890,6 +921,13 @@ function renderDebrief() {
   incentives.appendChild(el("p", { text: DEBRIEF_INCENTIVES.text }));
   incentives.appendChild(el("p", { className: "debrief-col__connect", text: "Connect to: " + DEBRIEF_INCENTIVES.connect }));
 
+  const inspiration = $("debrief-inspiration");
+  clear(inspiration);
+  inspiration.appendChild(el("h2", { className: "debrief-incentives__title", text: INSPIRATION.title }));
+  inspiration.appendChild(el("p", { text: INSPIRATION.text }));
+  inspiration.appendChild(el("p", { className: "debrief-col__connect", text: "Connect to: " + INSPIRATION.connect }));
+  $("debrief-closing").textContent = CLOSING_QUESTION;
+
   const questions = $("discussion-list");
   clear(questions);
   DISCUSSION_QUESTIONS.forEach((q) => questions.appendChild(el("li", { text: q })));
@@ -987,6 +1025,15 @@ function renderCase() {
   const request = $("case-request");
   clear(request);
   c.request.forEach((p) => request.appendChild(el("p", { text: p })));
+  if (c.assessment) {
+    const a = c.assessment;
+    request.appendChild(el("div", { className: "assessment" }, [
+      el("h3", { className: "assessment__title", text: a.title }),
+      el("p", { text: a.intro }),
+      el("ul", {}, a.items.map((item) => el("li", { text: item }))),
+      el("p", { className: "assessment__note", text: a.note })
+    ]));
+  }
 
   // Memo
   const memo = $("case-memo");
@@ -1008,10 +1055,11 @@ function renderCase() {
     const letter = String.fromCharCode(65 + i);
     const btn = el("button", {
       className: "choice",
-      attrs: { type: "button", "data-choice": String(i), "aria-label": "Option " + letter + ": " + choice.label }
+      attrs: { type: "button", "data-choice": String(i), "aria-label": "Option " + letter + ": " + choice.label + (choice.description ? ". " + choice.description : "") }
     }, [
       el("span", { className: "choice__letter", text: letter, attrs: { "aria-hidden": "true" } }),
-      el("span", { className: "choice__label", text: choice.label })
+      el("span", { className: "choice__label" }, [document.createTextNode(choice.label)].concat(
+        choice.description ? [el("span", { className: "choice__desc", text: choice.description })] : []))
     ]);
     choices.appendChild(btn);
   });
@@ -1344,8 +1392,8 @@ function renderRepairOptions() {
     const inputId = "reform-" + reform.id;
     const input = el("input", { attrs: { type: "checkbox", id: inputId, value: reform.id, "aria-describedby": inputId + "-text" } });
     const purpose = el("span", { className: "reform-card__purpose" }, [
-      el("b", { text: "Purpose: " }),
-      document.createTextNode(reform.purpose)
+      el("b", { text: "Trade-off: " }),
+      document.createTextNode(reform.tradeoff)
     ]);
     const content = el("span", {}, [
       el("span", { className: "reform-card__num" }, [
@@ -1424,6 +1472,11 @@ function renderEndingReveal() {
   img.alt = ending.alt;
   $("reveal-narrative").textContent = endingNarrative(ending);
   $("reveal-line").textContent = ending.closingLine;
+  const reforms = $("reveal-reforms");
+  reforms.hidden = ending.action !== "repair";
+  reforms.textContent = ending.action === "repair"
+    ? "Your reforms: " + state.selectedReforms.map((id) => REFORMS.find((r) => r.id === id).title).join(" · ")
+    : "";
   showScreen("screen-ending");
 }
 
@@ -1478,7 +1531,7 @@ function historyNotes() {
   const notes = [];
   const restricted = state.choices[4];
   if (restricted && restricted.choiceIndex === 1) {
-    notes.push("Your Case 05 assistance reached Subject 000. The agreement remains.");
+    notes.push("Resident 084 left compulsory service because of your Case 05 decision. The program continues.");
   }
   if (state.finalDecision === "walk" && state.evidence > 0) {
     notes.push("The records you preserved outlast your job.");
@@ -1535,14 +1588,14 @@ function renderShiftReview() {
     const list = $("review-reform-list");
     clear(list);
     const baseline = el("li");
-    baseline.appendChild(el("strong", { text: "End the foundational agreement. " }));
-    baseline.appendChild(document.createTextNode("End the confinement of Subject 000 and guarantee care, dignity, and protection."));
+    baseline.appendChild(el("strong", { text: BASELINE_REFORM.title + ". " }));
+    baseline.appendChild(document.createTextNode(BASELINE_REFORM.text));
     list.appendChild(baseline);
     state.selectedReforms.forEach((id) => {
       const reform = REFORMS.find((r) => r.id === id);
       const li = el("li");
       li.appendChild(el("strong", { text: reform.title + ". " }));
-      li.appendChild(document.createTextNode(reform.outcome + " Open question: " + reform.question));
+      li.appendChild(document.createTextNode("Trade-off: " + reform.tradeoff));
       list.appendChild(li);
     });
   }
@@ -1596,7 +1649,7 @@ function buildSummaryText() {
   lines.push("Final decision: " + finalDecisionTitle());
   lines.push("Ending: " + ending.title + (evaluation.eligible ? " (requirements met)" : " (requirements not met)"));
   if (state.finalDecision === "repair") {
-    lines.push("Reforms: End the foundational agreement; " + state.selectedReforms.map((id) => REFORMS.find((r) => r.id === id).title).join("; "));
+    lines.push("Reforms: " + BASELINE_REFORM.title + "; " + state.selectedReforms.map((id) => REFORMS.find((r) => r.id === id).title).join("; "));
   }
   lines.push("");
   lines.push("Official happiness: " + STARTING_STATS.happiness + " -> " + snap.happiness);
