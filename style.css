@@ -298,6 +298,11 @@ h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.2; }
 .doc-title:focus { outline: none; }
 
 .doc-body { font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.6; }
+.assessment { margin-top: 0.9rem; padding: 0.75rem 0.9rem; border: 1px dashed currentColor; font-size: 0.95rem; line-height: 1.45; }
+.assessment__title { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.35rem; }
+.assessment ul { margin: 0.3rem 0 0.4rem 1.2rem; padding: 0; }
+.assessment li { margin: 0.1rem 0; }
+.assessment__note { font-style: italic; font-size: 0.88rem; opacity: 0.8; }
 .doc-emphasis { font-family: var(--font-mono); font-weight: 700; font-size: 1rem; letter-spacing: 0.02em; }
 
 .meta-grid {
@@ -516,6 +521,8 @@ h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.2; }
 .choice:hover:not(:disabled) { background: #2c3429; border-color: var(--green); }
 .choice:active:not(:disabled) { transform: translateY(1px); }
 .choice:disabled { cursor: default; opacity: 0.5; }
+.choice__label { display: flex; flex-direction: column; gap: 0.3rem; }
+.choice__desc { font-family: var(--font-serif); font-weight: 400; font-size: 0.88rem; line-height: 1.35; color: var(--muted); }
 .choice__letter {
   flex: none;
   display: inline-grid;
@@ -833,9 +840,13 @@ body.is-restricted .meter__fill { background: var(--olive); }
 .reveal--walk .reveal__frame { border-color: #5d6257; }
 .reveal--resist .reveal__frame { border-color: var(--amber); }
 .reveal--repair .reveal__frame { border-color: var(--green); }
+/* Repair endings also list the chosen reforms, so leave a little more room for text. */
+.reveal--repair .reveal__frame { width: min(100%, 640px, calc((100vh - 26rem) * 16 / 9)); }
 .reveal--remain .reveal__line { border-color: var(--olive); }
 .reveal--resist .reveal__line { border-color: var(--amber); }
 .reveal--repair .reveal__line { border-color: var(--green); }
+
+.reveal__reforms { margin: 0.2rem auto 0; max-width: 44rem; text-align: center; font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.06em; color: var(--green); }
 
 /* Shift review */
 .screen--review { display: flex; justify-content: center; padding: 2rem 1.25rem 3rem; }
@@ -954,6 +965,8 @@ body.is-restricted .meter__fill { background: var(--olive); }
 .debrief-col__mechanic { font-size: 0.9rem !important; color: var(--muted); border-left: 2px solid var(--border); padding-left: 0.6rem; }
 .debrief-incentives { margin-top: 1.1rem; background: var(--panel); border: 1px solid var(--border); border-left: 6px solid var(--olive); padding: 1rem 1.25rem; }
 .debrief-incentives__title { font-size: 1rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper); margin-bottom: 0.4rem; }
+.debrief-incentives--inspiration { border-left-color: var(--amber); }
+.debrief-closing { margin: 1.75rem auto 0; max-width: 44rem; text-align: center; font-family: var(--font-mono); font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.4; color: var(--amber); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
 .debrief-incentives p { font-family: var(--font-serif); font-size: 1rem; line-height: 1.5; }
 .debrief-col__connect { margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px solid var(--border); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); font-family: var(--font-mono) !important; }
 

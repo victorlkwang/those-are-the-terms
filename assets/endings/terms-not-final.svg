@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
-  <title id="t">Citizens and employees gather around an open social contract in a sunlit public assembly room.</title>
+  <title id="t">Essential service workers and citizens gather around an open social contract in a sunlit civic assembly, with a city infrastructure plan on the wall behind them.</title>
   <defs>
     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#D8CFB6"/>
@@ -49,12 +49,17 @@
     <polygon points="428,190 508,190 560,330 380,330"/>
   </g>
 
-  <!-- Seal on the wall, left -->
-  <g transform="translate(64 86)" fill="none" stroke="#77836A">
-    <circle r="22" stroke-width="3"/><circle r="15" stroke-width="1.2"/>
-    <path d="M -9 4 A 9 9 0 0 1 9 4 Z" fill="#77836A" stroke="none"/>
-    <line x1="-11" y1="8" x2="11" y2="8" stroke-width="2"/>
+  <!-- City infrastructure plan pinned to the wall, left -->
+  <rect x="18" y="44" width="98" height="116" fill="#F3EBD6" stroke="#77836A" stroke-width="3"/>
+  <g stroke="#D8CFB6" stroke-width="1">
+    <line x1="18" y1="73" x2="116" y2="73"/><line x1="18" y1="102" x2="116" y2="102"/><line x1="18" y1="131" x2="116" y2="131"/>
+    <line x1="43" y1="44" x2="43" y2="160"/><line x1="67" y1="44" x2="67" y2="160"/><line x1="91" y1="44" x2="91" y2="160"/>
   </g>
+  <polyline points="26,148 48,120 76,116 106,60" fill="none" stroke="#A34B43" stroke-width="3"/>
+  <polyline points="24,82 60,86 70,140 110,146" fill="none" stroke="#5E7F8A" stroke-width="2.5"/>
+  <polyline points="30,56 64,62 98,96 108,120" fill="none" stroke="#D4AA62" stroke-width="2" stroke-dasharray="4 3"/>
+  <g fill="#F3EBD6" stroke="#292B25" stroke-width="1.5"><circle cx="48" cy="120" r="3"/><circle cx="76" cy="116" r="3"/><circle cx="106" cy="60" r="3"/></g>
+  <g fill="#A34B43"><circle cx="24" cy="50" r="2.5"/><circle cx="110" cy="50" r="2.5"/></g>
   <!-- Partly open door, right -->
   <rect x="560" y="96" width="60" height="140" fill="#FFF5DE"/>
   <polygon points="560,96 586,104 586,238 560,236" fill="#77836A"/>
@@ -69,6 +74,10 @@
     <use href="#seated" transform="translate(388 226)" fill="#8B6F3A"/>
     <use href="#seated" transform="translate(446 234)" fill="#5E6B52"/>
   </g>
+
+  <!-- Essential service workers among the assembly -->
+  <g transform="translate(196 234) scale(1)"><path d="M -10 -41 A 10 10 0 0 1 10 -41 Z" fill="#C9772E"/><rect x="-12" y="-42" width="24" height="2.5" fill="#C9772E"/><rect x="-13.5" y="-16" width="27" height="4" fill="#E3D58C"/></g>
+  <g transform="translate(446 234) scale(1)"><path d="M -10 -41 A 10 10 0 0 1 10 -41 Z" fill="#C9772E"/><rect x="-12" y="-42" width="24" height="2.5" fill="#C9772E"/><rect x="-13.5" y="-16" width="27" height="4" fill="#E3D58C"/></g>
 
   <!-- Round table -->
   <ellipse cx="320" cy="262" rx="200" ry="44" fill="#5E6B52"/>
@@ -89,6 +98,7 @@
   <!-- Front row, seen from behind -->
   <use href="#seated" transform="translate(150 330) scale(1.6)" fill="#292B25"/>
   <use href="#seated" transform="translate(500 332) scale(1.6)" fill="#3C4535"/>
+  <g transform="translate(500 332) scale(1.6)"><path d="M -10 -41 A 10 10 0 0 1 10 -41 Z" fill="#C9772E"/><rect x="-12" y="-42" width="24" height="2.5" fill="#C9772E"/><rect x="-13.5" y="-16" width="27" height="4" fill="#E3D58C"/></g>
   <!-- An empty chair, pulled out: room for more -->
   <g fill="none" stroke="#D4AA62" stroke-width="5" stroke-linecap="round">
     <path d="M 296 300 L 296 352"/><path d="M 344 300 L 344 352"/>

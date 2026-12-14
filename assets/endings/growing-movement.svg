@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
-  <title id="t">Residents and employees gather peacefully outside Concord's municipal building with shared documentation.</title>
+  <title id="t">Residents, employees and essential service workers in safety vests gather peacefully outside Concord's municipal building with shared documentation.</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2C3429"/>
@@ -67,6 +67,8 @@
     <use href="#p" transform="translate(352 306) scale(0.95)"/><use href="#p" transform="translate(392 310) scale(1)"/>
     <use href="#p" transform="translate(432 304) scale(0.9)"/>
   </g>
+  <!-- essential service workers in the crowd -->
+  <g transform="translate(190 306) scale(0.95)"><path d="M -8 -47 A 8 8 0 0 1 8 -47 Z" fill="#C9772E"/><rect x="-10" y="-48" width="20" height="2.5" fill="#C9772E"/><rect x="-10.5" y="-23" width="21" height="4" fill="#E3D58C"/></g><g transform="translate(352 306) scale(0.95)"><path d="M -8 -47 A 8 8 0 0 1 8 -47 Z" fill="#C9772E"/><rect x="-10" y="-48" width="20" height="2.5" fill="#C9772E"/><rect x="-10.5" y="-23" width="21" height="4" fill="#E3D58C"/></g><g transform="translate(280 276) scale(0.7)"><path d="M -8 -47 A 8 8 0 0 1 8 -47 Z" fill="#C9772E"/><rect x="-10" y="-48" width="20" height="2.5" fill="#C9772E"/><rect x="-10.5" y="-23" width="21" height="4" fill="#E3D58C"/></g>
   <!-- raised papers and scarves -->
   <g fill="#E8E0CD">
     <rect x="240" y="252" width="12" height="15" transform="rotate(-6 246 259)"/>
