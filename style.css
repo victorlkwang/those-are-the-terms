@@ -696,7 +696,6 @@ body.is-restricted .meter__fill { background: var(--olive); }
 .decision-card__overall.is-met { color: var(--paper); }
 .decision-card__overall.is-unmet { color: var(--amber); }
 .decision-card__shortfall { margin: 0; font-family: var(--font-serif); font-size: 0.93rem; color: var(--text); }
-.decision-card__meaning { margin: 0; font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
 .decision-card__btn { margin-top: auto; align-self: flex-start; }
 
 /* Requirement rows: shared by decision cards and the review */

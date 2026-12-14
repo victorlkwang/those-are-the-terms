@@ -84,14 +84,13 @@ const CASES = [
     requestLabel: "Citizen request",
     meta: [{ label: "Priority", value: "Standard" }],
     request: [
-      "The annual Concord Festival is approaching. The Office of Civic Celebrations requests additional funding for decorations, public performances, and a citywide celebration. Last year, nearly every resident attended at least one event.",
-      "The Eastgate Neighborhood Clinic has also requested additional funding to replace aging diagnostic equipment.",
-      "The current budget cannot fully fund both requests."
+      "The Concord Festival needs funding for decorations and performances. Nearly every resident attended last year.",
+      "The Eastgate Clinic needs funding to replace aging diagnostic equipment.",
+      "The budget cannot cover both."
     ],
     memo: [
-      "Public festivals contribute directly to Concord's official happiness index.",
-      "Medical infrastructure receives lower priority under the current performance measurement system.",
-      "The department recommends approving the festival budget."
+      "Festivals raise the official happiness index. Clinics do not.",
+      "The department recommends the festival."
     ],
     bulletin: "Concord celebrates another year of prosperity.",
     choices: [
@@ -99,7 +98,7 @@ const CASES = [
         label: "Approve the festival budget",
         summary: "Approved festival budget",
         effects: { happiness: 6, credits: 12, evidence: 0, solidarity: 0 },
-        consequence: "The festival receives its funding. Your department records a successful contribution to public happiness. The clinic's equipment request remains pending.",
+        consequence: "The festival is funded. The clinic's request stays pending.",
         stamp: "Approved",
         tone: "green",
         category: "compliance",
@@ -110,7 +109,7 @@ const CASES = [
         label: "Divide the funding",
         summary: "Divided funding",
         effects: { happiness: 2, credits: 5, evidence: 0, solidarity: 1 },
-        consequence: "The celebration is scaled down, but the neighborhood clinic receives part of the funding it requested. A colleague quietly expresses support for your decision.",
+        consequence: "The festival shrinks and the clinic gets part of its funding. A colleague quietly approves.",
         stamp: "Partial approval",
         tone: "amber",
         category: "compromise",
@@ -121,7 +120,7 @@ const CASES = [
         label: "Prioritize the clinic",
         summary: "Prioritized the clinic",
         effects: { happiness: -3, credits: -3, evidence: 0, solidarity: 1 },
-        consequence: "The clinic receives the equipment funding. The celebrations office complains that its annual performance targets will be affected.",
+        consequence: "The clinic gets its equipment. The celebrations office complains about missed targets.",
         stamp: "Reallocated",
         tone: "amber",
         category: "care",
@@ -139,14 +138,12 @@ const CASES = [
     requestLabel: "Citizen request",
     meta: [{ label: "Filed", value: "23:52, after a double shift" }],
     request: [
-      "A city maintenance worker requests reduced working hours after several weeks of extended shifts.",
-      "The worker states that exhaustion is affecting their health and family relationships. They write that they have not eaten dinner with their children in three weeks."
+      "A maintenance worker asks for shorter hours after weeks of overtime.",
+      "They have not eaten dinner with their children in three weeks."
     ],
     memo: [
-      "The city's current productivity targets require continued overtime.",
-      "Approving reduced hours may lower departmental output.",
-      "Employees are reminded that temporary personal inconvenience contributes to long-term collective prosperity.",
-      "Shift schedules are set by the department, not by the worker."
+      "Productivity targets require continued overtime.",
+      "Temporary personal inconvenience serves long-term collective prosperity."
     ],
     bulletin: "Productivity is a shared responsibility.",
     choices: [
@@ -154,7 +151,7 @@ const CASES = [
         label: "Deny the request",
         summary: "Denied reduced hours",
         effects: { happiness: 4, credits: 12, evidence: 0, solidarity: 0 },
-        consequence: "The maintenance schedule remains unchanged. The worker is instructed to continue their extended shifts. The department praises your commitment to productivity.",
+        consequence: "The overtime continues. The department praises your commitment to productivity.",
         stamp: "Denied",
         tone: "red",
         category: "compliance",
@@ -165,7 +162,7 @@ const CASES = [
         label: "Approve reduced hours",
         summary: "Approved reduced hours",
         effects: { happiness: -3, credits: -5, evidence: 0, solidarity: 1 },
-        consequence: "The worker receives additional time to rest. Your supervisor issues a warning regarding departmental productivity.",
+        consequence: "The worker gets time to rest. Your supervisor issues a warning.",
         stamp: "Approved",
         tone: "green",
         category: "care",
@@ -176,7 +173,7 @@ const CASES = [
         label: "Request a staffing review",
         summary: "Requested staffing review",
         effects: { happiness: -1, credits: 3, evidence: 1, solidarity: 0 },
-        consequence: "The worker's schedule receives a temporary adjustment while the department reviews staffing levels. The underlying overtime policy remains in place.",
+        consequence: "The worker gets temporary relief while staffing is reviewed. The overtime policy stays.",
         stamp: "Under review",
         tone: "amber",
         category: "documentation",
@@ -194,14 +191,12 @@ const CASES = [
     requestLabel: "Citizen request",
     meta: [{ label: "Previous filings", value: "4 (all closed)" }],
     request: [
-      "A resident reports unsafe conditions in government-managed housing: water damage, failing heat, and exposed wiring.",
-      "They claim that previous complaints have been ignored and that several other residents have experienced similar problems.",
-      "They request an independent inspection."
+      "A resident reports water damage, failing heat, and exposed wiring in public housing.",
+      "Earlier complaints were ignored, and neighbors have the same problems. They request an independent inspection."
     ],
     memo: [
-      "Publication of repeated complaints could undermine confidence in the Department of Public Housing.",
-      "Citizen 2841 has been identified as a persistent source of administrative disruption.",
-      "The recommended response is to close the complaint."
+      "Repeated complaints could undermine confidence in public housing.",
+      "Citizen 2841 is a known source of administrative disruption. Close the complaint."
     ],
     bulletin: "Public confidence remains a departmental priority.",
     revealsRecords: true,
@@ -210,7 +205,7 @@ const CASES = [
         label: "Close the complaint",
         summary: "Closed the complaint",
         effects: { happiness: 3, credits: 12, evidence: 0, solidarity: 0 },
-        consequence: "The complaint is marked resolved. The public housing department's satisfaction rating remains unchanged. The requested inspection does not occur.",
+        consequence: "The complaint is marked resolved. No inspection occurs.",
         stamp: "Closed",
         tone: "red",
         category: "compliance",
@@ -221,7 +216,7 @@ const CASES = [
         label: "Preserve the complaint",
         summary: "Preserved the complaint",
         effects: { happiness: -1, credits: 3, evidence: 1, solidarity: 0 },
-        consequence: "The complaint is kept in the official record. Although the department has not yet authorized an inspection, the resident's testimony cannot simply disappear.",
+        consequence: "The complaint stays on record. No inspection yet, but the testimony cannot simply disappear.",
         stamp: "File preserved",
         tone: "amber",
         category: "documentation",
@@ -232,7 +227,7 @@ const CASES = [
         label: "Request an independent inspection",
         summary: "Requested an inspection",
         effects: { happiness: -4, credits: -5, evidence: 2, solidarity: 1 },
-        consequence: "Your request attracts attention from other employees. Your supervisor questions whether you are creating unnecessary problems for the department.",
+        consequence: "Other employees take notice. Your supervisor asks whether you are creating unnecessary problems.",
         stamp: "Inspection requested",
         tone: "amber",
         category: "challenge",
@@ -251,15 +246,13 @@ const CASES = [
     documentTitle: "Annual Public Happiness Report · Final Draft",
     meta: [{ label: "Headline figure", value: "Public happiness: 94%" }],
     request: [
-      "The annual public happiness report is ready for publication.",
-      "The official data excludes unresolved housing complaints, workplace exhaustion reports, and residents classified under restricted administrative categories.",
-      "Your signature is required before the report can be released."
+      "The annual happiness report is ready to publish.",
+      "Its data excludes housing complaints, exhaustion reports, and residents in restricted categories.",
+      "Your signature is required."
     ],
     memo: [
-      "The purpose of the annual report is to communicate Concord's success.",
-      "Including exceptional cases may create an inaccurate impression of overall public satisfaction.",
-      "Your responsibility is to certify the report.",
-      "Responsibility for the methodology belongs to senior management."
+      "The report exists to communicate Concord's success.",
+      "Your job is to certify it. The methodology is senior management's responsibility."
     ],
     bulletin: "Official figures confirm continued success.",
     choices: [
@@ -267,7 +260,7 @@ const CASES = [
         label: "Certify the report",
         summary: "Certified the report",
         effects: { happiness: 5, credits: 15, evidence: 0, solidarity: 0 },
-        consequence: "The report is published successfully. Concord celebrates another year of exceptional public happiness. Your signature becomes part of the official record.",
+        consequence: "The report is published and Concord celebrates. Your signature is on the record.",
         stamp: "Report certified",
         tone: "green",
         category: "compliance",
@@ -278,7 +271,7 @@ const CASES = [
         label: "Request an independent audit",
         summary: "Requested an independent audit",
         effects: { happiness: -4, credits: -5, evidence: 2, solidarity: 0 },
-        consequence: "Publication is temporarily delayed. Management questions why a junior employee is challenging an established reporting procedure.",
+        consequence: "Publication is delayed. Management asks why a junior employee is challenging procedure.",
         stamp: "Audit requested",
         tone: "amber",
         category: "challenge",
@@ -289,7 +282,7 @@ const CASES = [
         label: "Discuss the omissions with colleagues",
         summary: "Discussed omissions with colleagues",
         effects: { happiness: -2, credits: 3, evidence: 1, solidarity: 2 },
-        consequence: "Several employees reveal that they have noticed similar inconsistencies. For the first time, the problem appears larger than any individual case.",
+        consequence: "Several colleagues have noticed the same gaps. The problem looks bigger than any one case.",
         stamp: "Signature withheld",
         tone: "amber",
         category: "collective",
@@ -313,25 +306,22 @@ const CASES = [
       { label: "Location", value: "Municipal Sublevel" }
     ],
     request: [
-      "The following information is available only to authorized employees.",
-      "Concord's foundational agreement requires the continued confinement of one individual. This arrangement has existed for generations.",
-      "Officials maintain that altering the arrangement could threaten the prosperity and happiness of the city.",
-      "Subject 000 has submitted a request for medical attention and human contact. The request has been forwarded to your department.",
+      "Concord's foundational agreement requires one individual to stay confined. It has lasted for generations. Officials say changing it could end the city's prosperity.",
+      "Subject 000 has requested medical attention and human contact.",
       "Your authorization is required."
     ],
     memo: [
-      "You are not responsible for establishing the foundational agreement.",
-      "You are responsible only for administering it.",
-      "The welfare of the entire population must be considered."
+      "You did not create the foundational agreement. You only administer it.",
+      "Consider the welfare of the whole city."
     ],
     memoFinal: "These are the terms.",
-    bulletin: "Employees are reminded that foundational agreements are not subject to individual interpretation.",
+    bulletin: "Foundational agreements are not open to interpretation.",
     choices: [
       {
         label: "Deny the request",
         summary: "Denied the request",
         effects: { happiness: 4, credits: 15, evidence: 0, solidarity: 0 },
-        consequence: "The request is denied. The foundational agreement remains unchanged. Your department records another correctly processed case.",
+        consequence: "The request is denied. The agreement holds. Another case correctly processed.",
         stamp: "Denied",
         tone: "red",
         category: "compliance",
@@ -342,7 +332,7 @@ const CASES = [
         label: "Authorize emergency assistance",
         summary: "Authorized emergency assistance",
         effects: { happiness: -8, credits: -10, evidence: 0, solidarity: 1 },
-        consequence: "Limited emergency assistance is authorized. A doctor is sent below; a visit is scheduled. Management flags your decision for review. The underlying confinement policy remains in effect.",
+        consequence: "A doctor is sent below and a visit is scheduled. Management flags your decision. The confinement continues.",
         stamp: "Limited approval",
         tone: "green",
         category: "care",
@@ -354,7 +344,7 @@ const CASES = [
         label: "Preserve the file and demand a review",
         summary: "Preserved the file, demanded a review",
         effects: { happiness: -4, credits: -5, evidence: 2, solidarity: 1 },
-        consequence: "You preserve the agreement in the case record and formally challenge its legitimacy. The request has not yet ended the confinement, and no one has been sent below. But the policy is no longer uncontested.",
+        consequence: "You preserve the file and formally challenge the agreement. The confinement continues, but it is no longer uncontested.",
         stamp: "Review demanded",
         tone: "amber",
         category: "challenge",
@@ -374,15 +364,12 @@ const CASES = [
     documentTitle: "Petition for a Transparent Civic Review",
     meta: [{ label: "Signatures so far", value: "11 employees" }],
     request: [
-      "Several department employees have begun questioning the foundational agreement.",
-      "They believe the city's public happiness index excludes the experiences of those who bear the greatest costs of its prosperity.",
-      "The employees are requesting a transparent civic review of the agreement and the department's policies.",
-      "They have asked whether you will support their request."
+      "Several employees are questioning the foundational agreement. They say the happiness index ignores the people who pay for the city's prosperity.",
+      "They are requesting a transparent civic review and ask whether you will support it."
     ],
     memo: [
-      "Employees are free to hold personal opinions.",
-      "However, coordinated challenges to established departmental procedures may result in professional review.",
-      "Continued employment depends on appropriate workplace conduct."
+      "Personal opinions are permitted. Coordinated challenges may lead to professional review.",
+      "Continued employment depends on appropriate conduct."
     ],
     bulletin: "Your cooperation is appreciated.",
     choices: [
@@ -390,7 +377,7 @@ const CASES = [
         label: "Decline to participate",
         summary: "Declined to participate",
         effects: { happiness: 2, credits: 10, evidence: 0, solidarity: 0 },
-        consequence: "You retain your position and avoid immediate professional consequences. The employees continue their efforts without your support.",
+        consequence: "You keep your position. The others continue without you.",
         stamp: "Declined",
         tone: "red",
         category: "compliance",
@@ -401,7 +388,7 @@ const CASES = [
         label: "Submit an individual objection",
         summary: "Filed an individual objection",
         effects: { happiness: -2, credits: -4, evidence: 1, solidarity: 1 },
-        consequence: "Your objection enters the official record. Management treats it as an individual complaint.",
+        consequence: "Your objection is recorded. Management treats it as one person's complaint.",
         stamp: "Objection filed",
         tone: "amber",
         category: "refusal",
@@ -412,7 +399,7 @@ const CASES = [
         label: "Join the collective civic request",
         summary: "Joined the collective request",
         effects: { happiness: -4, credits: -5, evidence: 1, solidarity: 2 },
-        consequence: "You join colleagues in requesting a public review. Your department can no longer easily present the concerns as the opinion of one isolated employee.",
+        consequence: "You join the request. The department can no longer dismiss it as one employee's opinion.",
         stamp: "Collective request",
         tone: "amber",
         category: "collective",
@@ -432,12 +419,11 @@ const COLLEAGUE_MESSAGE = {
     "I saw your inspection request go up the chain. People noticed."
   ],
   body: [
-    "I've seen similar complaints before.",
-    "They usually disappear from the system.",
+    "I've seen complaints like this before. They usually disappear.",
     "I thought I was the only one who noticed.",
     "— 026. Delete this after reading."
   ],
-  system: "New terminal records opened: Evidence and Solidarity. You are not the only one keeping track."
+  system: "New records unlocked: Evidence and Solidarity."
 };
 
 /* Final decision options. All four are always selectable. */
@@ -446,32 +432,28 @@ const FINAL_OPTIONS = [
     id: "remain",
     number: "Option 1",
     title: "Remain",
-    description: "Continue working within the existing department. You may disagree with some policies, but you will preserve your position and the stability of the city.",
-    meaning: "Represents a record the department rewards: high official figures and strong personal finances.",
+    description: "Keep your job and the city's stability, whatever your doubts.",
     canStill: "You can still remain with the department."
   },
   {
     id: "walk",
     number: "Option 2",
     title: "Walk away",
-    description: "Resign and refuse further participation. You will no longer authorize decisions under the foundational agreement, but the institution may continue without you.",
-    meaning: "Represents the financial cushion that makes leaving less precarious.",
+    description: "Resign. You stop authorizing the agreement, but it continues without you.",
     canStill: "You can still resign."
   },
   {
     id: "resist",
     number: "Option 3",
     title: "Resist",
-    description: "Remain involved and support a collective civic challenge to the foundational agreement. The outcome is uncertain, and your professional security may be affected.",
-    meaning: "Represents the documentation and collective support a challenge needs before it is taken seriously.",
+    description: "Stay and join a collective challenge to the agreement. The outcome is uncertain.",
     canStill: "You can still join the challenge."
   },
   {
     id: "repair",
     number: "Option 4",
     title: "Repair",
-    description: "Propose a different institutional arrangement that protects vulnerable citizens. This requires deciding what should replace the existing agreement.",
-    meaning: "Represents the deeper preparation an alternative needs before it can gain traction.",
+    description: "Propose a new arrangement that protects vulnerable citizens.",
     canStill: "You can still submit a proposal."
   }
 ];
@@ -494,7 +476,7 @@ const STAT_NAMES = {
   solidarity: { label: "Solidarity", one: "solidarity", many: "solidarity" }
 };
 
-const REQUIREMENTS_NOTE = "These requirements are fictional game rules standing in for resources and support. They are not laws of how social change works in the real world.";
+const REQUIREMENTS_NOTE = "These are simplified game rules, not laws of real-world change.";
 
 /* Repair stage: the baseline proposal is always included; the player picks two of these. */
 const REFORMS = [
@@ -502,37 +484,37 @@ const REFORMS = [
     id: "accountability",
     number: "Reform 01",
     title: "Independent accountability",
-    text: "Replace internal complaint dismissal with an independent review process. Citizens must be able to challenge government decisions without requiring permission from the same department they are criticizing.",
-    purpose: "Prevent institutions from investigating themselves without meaningful oversight.",
-    outcome: "Complaints like Citizen 2841's would go to reviewers outside the department being criticized.",
-    question: "Who appoints the reviewers, and what keeps the new board from learning to protect itself?"
+    text: "Complaints go to independent reviewers, not the department being criticized.",
+    purpose: "No institution investigates itself.",
+    outcome: "Complaints like Citizen 2841's would get outside review.",
+    question: "Who appoints the reviewers?"
   },
   {
     id: "dissent",
     number: "Reform 02",
     title: "Protected dissent",
-    text: "Protect employees and citizens from retaliation when they raise legitimate ethical concerns.",
-    purpose: "Make refusal and responsible criticism less personally costly.",
-    outcome: "Employees like 026 could raise concerns without staking their rent and their livelihood on it.",
-    question: "Protection on paper is not protection in practice. Who enforces it when the person retaliating is powerful?"
+    text: "Protect anyone who raises ethical concerns from retaliation.",
+    purpose: "Make speaking up less costly.",
+    outcome: "Employees like 026 could speak up without risking their rent.",
+    question: "Who enforces it against the powerful?"
   },
   {
     id: "deliberation",
     number: "Reform 03",
     title: "Public deliberation",
-    text: "Establish a representative civic assembly that includes people affected by government decisions.",
-    purpose: "Allow citizens to participate in determining the rules governing their lives.",
-    outcome: "People affected by the rules, including those who were never counted, would help decide them.",
-    question: "How will an assembly hear from people who have been excluded for generations, and who speaks for Subject 000?"
+    text: "Create a civic assembly that includes the people affected by decisions.",
+    purpose: "Let citizens shape the rules they live under.",
+    outcome: "Those who were never counted would help write the rules.",
+    question: "Who speaks for Subject 000?"
   },
   {
     id: "redefine",
     number: "Reform 04",
     title: "Redefine public happiness",
-    text: "Replace the single government happiness index with public indicators that include health, safety, working conditions, individual rights, and the experiences of vulnerable residents.",
-    purpose: "Prevent one attractive numerical measure from concealing suffering.",
-    outcome: "The city would publish what it costs to be Concord, not only how pleasant it feels.",
-    question: "Every measurement leaves something out. Who decides what counts next time?"
+    text: "Replace the single happiness index with measures of health, safety, work, rights, and vulnerable residents.",
+    purpose: "Stop one number from hiding suffering.",
+    outcome: "The city would publish what Concord costs, not just how it feels.",
+    question: "Who decides what counts next time?"
   }
 ];
 
@@ -549,8 +531,8 @@ const ENDINGS = {
     image: "assets/endings/model-employee.svg",
     alt: "An employee in a newly appointed government office overlooks Concord while a closed archive cabinet remains in shadow.",
     narrative: (snap) => {
-      let text = "The Department recognizes your outstanding service. You receive a promotion, a better office, and greater financial security. Concord announces continued prosperity. The foundational agreement remains in place. Tomorrow, the decisions that once arrived at your desk will be made under your supervision.";
-      if (snap.standing < STATUS_LEVELS[1].min) text += " A note about your earlier conduct stays in your file; the numbers outweighed it.";
+      let text = "You are promoted: a better office, better pay. Concord announces continued prosperity, and the agreement stays in place. Tomorrow, the decisions that reached your desk will be made under your supervision.";
+      if (snap.standing < STATUS_LEVELS[1].min) text += " Your earlier conduct stays on file; the numbers outweighed it.";
       return text;
     },
     closingLine: "Your shift is over. Your responsibility is not.",
@@ -568,15 +550,15 @@ const ENDINGS = {
       const missing = evaluation.checks.filter((c) => !c.met).map((c) => c.stat);
       let middle;
       if (missing.includes("credits") && missing.includes("happiness")) {
-        middle = "You return to your desk with the same financial uncertainty, and the department's figures still fall short of its targets.";
+        middle = "Your money is still tight, and the figures missed their targets.";
       } else if (missing.includes("credits")) {
-        middle = "You return to your desk with the same financial uncertainty.";
+        middle = "Your money is still tight.";
       } else {
-        middle = "Your pay is secure, but the official figures your record is measured against fell short of the department's targets.";
+        middle = "Your pay is secure, but the figures missed their targets.";
       }
-      let text = "You remain with the department, but your end-of-shift record does not qualify you for its highest rewards. " + middle;
-      if (snap.status === "Under review" || snap.status === "Flagged") text += " Your personnel file remains open.";
-      return text + " The foundational agreement continues. Your next assignment has already been prepared.";
+      let text = "You stay, but your record does not earn the department's top rewards. " + middle;
+      if (snap.status === "Under review" || snap.status === "Flagged") text += " Your personnel file stays open.";
+      return text + " The agreement continues. Your next case is waiting.";
     },
     closingLine: "The work continues. So does the question.",
     reflection: "What makes remaining inside an institution an easier choice than challenging it?",
@@ -589,7 +571,7 @@ const ENDINGS = {
     title: "The One Who Left",
     image: "assets/endings/the-one-who-left.svg",
     alt: "A lone person carrying a small suitcase walks through Concord's open gate toward the dawn, leaving the city behind.",
-    narrative: "You resign and withdraw your cooperation from the Department of Public Happiness. Your remaining credits give you a financial cushion as you begin a different life. The city starts looking for your replacement. The foundational agreement remains, but your participation in it has ended.",
+    narrative: "You resign. Your savings give you a cushion to start over. The city looks for your replacement. The agreement remains, but you no longer take part in it.",
     closingLine: "You refused the terms. The terms remain.",
     reflection: "What does walking away achieve, and what does it leave unresolved?",
     connections: "Omelas, Fromm, McBay, and Camus."
@@ -601,7 +583,7 @@ const ENDINGS = {
     title: "The Cost of Refusal",
     image: "assets/endings/cost-of-refusal.svg",
     alt: "A former employee waits at a quiet roadside shelter with a small bag as Concord's lights shine in the distance.",
-    narrative: "You resign despite having little financial security. The department accepts your departure and begins recruiting a replacement. You have stopped authorizing its decisions, but finding stability outside the institution may be difficult. Your refusal matters, even though it has not ended the foundational agreement.",
+    narrative: "You resign with little money saved. The department simply hires someone else. Life outside will be hard. Your refusal matters, even though the agreement stands.",
     closingLine: "Freedom to refuse is not freedom from consequences.",
     reflection: "How does financial insecurity affect someone's practical ability to refuse?",
     connections: "Omelas, Fromm, We Are All Very Anxious, and McBay."
@@ -613,7 +595,7 @@ const ENDINGS = {
     title: "A Growing Movement",
     image: "assets/endings/growing-movement.svg",
     alt: "Residents and employees gather peacefully outside Concord's municipal building with shared documentation.",
-    narrative: "Your documented concerns and relationships help the collective request gain public attention. An independent review is authorized, and citizens begin questioning Concord's official account of happiness. The foundational agreement has not yet been dismantled, but it is no longer entirely insulated from public scrutiny.",
+    narrative: "Your evidence and allies carry the collective request into public view. An independent review is authorized, and citizens start questioning Concord's happiness. The agreement still stands, but it is no longer beyond scrutiny.",
     closingLine: "A system depends on the people who sustain it.",
     reflection: "What makes collective resistance different from individual disagreement?",
     connections: "McBay, Grint, Ahmed, and 99%: The Occupy Wall Street Collaborative Film."
@@ -626,8 +608,8 @@ const ENDINGS = {
     image: "assets/endings/voice-unheard.svg",
     alt: "A few employees holding a file wait outside a closed government review office.",
     narrative: (snap, evaluation) =>
-      "Your collective request enters the official record, but without enough " + missingSupportPhrase(evaluation) +
-      ", it cannot secure an independent review. Management treats the objections as a limited administrative dispute. Some colleagues remain committed. The challenge has begun, but its future is uncertain.",
+      "Your request is recorded, but without enough " + missingSupportPhrase(evaluation) +
+      ", it cannot win an independent review. Management calls it a minor dispute. Some colleagues stay committed. The challenge has begun; its future is uncertain.",
     closingLine: "Being heard and being answered are not the same.",
     reflection: "What kinds of evidence and collective support make institutional objections harder to dismiss?",
     connections: "McBay, Grint, Ahmed, and 99%: The Occupy Wall Street Collaborative Film."
@@ -639,7 +621,7 @@ const ENDINGS = {
     title: "The Terms Are Not Final",
     image: "assets/endings/terms-not-final.svg",
     alt: "Citizens and employees gather around an open social contract in a sunlit public assembly room.",
-    narrative: "Your proposal to end the foundational agreement reaches a civic review backed by documented concerns and collective support. Citizens begin debating the protections and institutions that could replace it. Your selected reforms enter public deliberation. The agreement has been challenged; implementation and the child's future are still unresolved.",
+    narrative: "Backed by evidence and broad support, your proposal to end the agreement reaches a civic review. Citizens debate what should replace it, including your reforms. The agreement has been challenged; the child's future is still unresolved.",
     closingLine: "A better society is not discovered. It is built.",
     reflection: "What should a society build so its prosperity does not depend on hidden suffering?",
     connections: "Camus, Ober, Aristotle, Finn, and Omelas."
@@ -652,8 +634,8 @@ const ENDINGS = {
     image: "assets/endings/unfinished-revolution.svg",
     alt: "A small group works on an unfinished civic plan while empty chairs surround the table and the old city remains outside.",
     narrative: (snap, evaluation) =>
-      "You submit a proposal to end the foundational agreement and introduce new protections. Without sufficient " + missingSupportPhrase(evaluation) +
-      ", its implementation remains uncertain. The proposal enters the public record and offers a starting point for further work. A different Concord has been imagined, not yet built.",
+      "You propose ending the agreement and adding new protections. Without enough " + missingSupportPhrase(evaluation) +
+      ", it may never take effect. Still, it is on the public record as a starting point. A different Concord has been imagined, not yet built.",
     closingLine: "A new set of terms is only the beginning.",
     reflection: "What would it take to turn a good proposal into lasting institutional change?",
     connections: "Camus, Ober, Aristotle, Finn, and Omelas."
@@ -669,10 +651,9 @@ const DEBRIEF = [
     title: "Refusal",
     question: "What will you no longer participate in?",
     paragraphs: [
-      "Refusal is the decision to stop cooperating with an instruction, expectation, or institution that conflicts with one's judgment.",
-      "In the game, refusal appears when employees reject a request from management or leave their position. However, refusal does not necessarily remove the conditions that produced the injustice."
+      "Refusal means no longer cooperating with what you judge to be wrong. It does not, by itself, remove the injustice."
     ],
-    mechanic: "You could leave no matter how obedient you had been. Your credits decided how hard leaving would be.",
+    mechanic: "You could always leave. Your credits decided how hard leaving was.",
     connect: "Erich Fromm · Ursula K. Le Guin"
   },
   {
@@ -680,10 +661,9 @@ const DEBRIEF = [
     title: "Resistance",
     question: "What can people challenge together?",
     paragraphs: [
-      "Resistance involves actively confronting the arrangements that produce harm.",
-      "The game distinguishes private disagreement from documented objections, collective participation, and institutional challenges."
+      "Resistance means actively confronting what causes harm, moving from private disagreement to a documented, collective challenge."
     ],
-    mechanic: "Evidence and solidarity shaped the collective challenge. Your employee status showed how the person who raises a problem can become the one under scrutiny.",
+    mechanic: "Evidence and solidarity built the challenge. Your status showed how whoever raises a problem becomes the one under scrutiny.",
     connect: "Keith Grint · Aric McBay · Sara Ahmed"
   },
   {
@@ -691,24 +671,23 @@ const DEBRIEF = [
     title: "Repair",
     question: "What should exist instead?",
     paragraphs: [
-      "Repair involves changing the conditions that allowed injustice to continue.",
-      "It requires imagination, accountability, participation, and structures that allow people to live well together."
+      "Repair means changing the conditions that let injustice continue. It takes imagination, accountability, and participation."
     ],
-    mechanic: "Opposing the agreement is not the same as building a supported, accountable alternative. The higher repair requirements stand for collective preparation, not a moral qualification.",
+    mechanic: "Opposing the agreement is not the same as building a supported alternative.",
     connect: "Albert Camus · Josiah Ober · Aristotle"
   }
 ];
 
 const DEBRIEF_INCENTIVES = {
   title: "Institutional incentives",
-  text: "Credits and official happiness showed the pressures and measurements that shape everyday decisions. They explain why compliance can feel reasonable, but they do not remove professional responsibility.",
+  text: "Credits and official happiness show why compliance can feel reasonable. They do not remove responsibility.",
   connect: "David Rooney · Institute for Precarious Consciousness · Frank C. Collins"
 };
 
 const DISCUSSION_QUESTIONS = [
-  "At what point did you begin questioning the government's definition of happiness?",
-  "Did financial rewards or potential consequences influence any of your decisions?",
-  "Is walking away from an unjust system enough, or does responsibility sometimes involve staying and trying to change it?"
+  "When did you start doubting the city's definition of happiness?",
+  "Did money or consequences shape any of your decisions?",
+  "Is walking away enough, or does responsibility mean staying to change things?"
 ];
 
 const READINGS = [
@@ -1323,7 +1302,6 @@ function renderFinalOptions() {
     if (!evaluation.eligible) {
       card.appendChild(el("p", { className: "decision-card__shortfall", text: "You are " + shortfallText(evaluation) + " short of " + ENDING_RULES[opt.id].goal + ". " + opt.canStill }));
     }
-    card.appendChild(el("p", { className: "decision-card__meaning", text: opt.meaning }));
     card.appendChild(el("button", {
       className: "btn btn--primary decision-card__btn",
       text: "Choose " + opt.title,
@@ -1358,7 +1336,7 @@ function renderRepairOptions() {
   renderRegulations("repair-old-regulations", true);
 
   const snap = state.finalStatsSnapshot;
-  $("repair-support").textContent = "The strength of this proposal depends on the documentation and support you built during your shift: Evidence " + snap.evidence + " · Solidarity " + snap.solidarity + ". Choosing reforms does not change these numbers.";
+  $("repair-support").textContent = "Its strength depends on what you built during your shift: Evidence " + snap.evidence + " · Solidarity " + snap.solidarity + ".";
 
   const container = $("reform-options");
   clear(container);
@@ -1472,24 +1450,24 @@ function endingExplanation() {
   switch (evaluation.action) {
     case "remain":
       lines.push(evaluation.eligible
-        ? "The department rewarded your record: official happiness reached " + snap.happiness + " (90 required) and your credits reached " + snap.credits + " (70 required)."
-        : "Your record was " + shortfallText(evaluation) + " short of the department's reward threshold. Remaining was still possible; the institution simply rewarded it less.");
-      lines.push("A reward from the institution measures what it values. It is not ethical approval.");
+        ? "Happiness " + snap.happiness + " (90 needed) and credits " + snap.credits + " (70 needed) earned the department's reward."
+        : "You were " + shortfallText(evaluation) + " short of the department's reward.");
+      lines.push("A reward measures what the institution values, not what is right.");
       break;
     case "walk":
       lines.push(evaluation.eligible
-        ? "You left with " + credits(snap.credits) + ", at least the 30-credit financial cushion used in this simulation, so leaving was less precarious."
-        : "You could resign, but you had " + credits(evaluation.checks[0].shortfall) + " fewer than the 30-credit financial cushion used in this simulation.");
+        ? "You left with " + credits(snap.credits) + " (30 needed), so leaving was less risky."
+        : "You resigned " + credits(evaluation.checks[0].shortfall) + " short of the 30-credit cushion.");
       break;
     case "resist":
       lines.push(evaluation.eligible
-        ? "Your challenge drew on " + snap.evidence + " evidence and " + snap.solidarity + " solidarity: enough documentation and collective support (3 of each) to secure an independent review."
-        : "Your collective request lacked " + shortfallText(evaluation) + " for the stronger resistance outcome.");
+        ? "Evidence " + snap.evidence + " and solidarity " + snap.solidarity + " (3 of each needed) secured an independent review."
+        : "Your request lacked " + shortfallText(evaluation) + " for the stronger outcome.");
       break;
     case "repair":
       lines.push(evaluation.eligible
-        ? "Your proposal entered deliberation because both documentation (" + snap.evidence + ") and collective support (" + snap.solidarity + ") met the threshold of 5."
-        : "Your proposal lacked " + shortfallText(evaluation) + " for the stronger reform outcome. It still entered the public record.");
+        ? "Evidence " + snap.evidence + " and solidarity " + snap.solidarity + " (5 of each needed) brought your proposal to deliberation."
+        : "Your proposal lacked " + shortfallText(evaluation) + " for the stronger outcome.");
       break;
   }
   return lines;
@@ -1500,10 +1478,10 @@ function historyNotes() {
   const notes = [];
   const restricted = state.choices[4];
   if (restricted && restricted.choiceIndex === 1) {
-    notes.push("The emergency assistance you authorized in Case 05 reached Subject 000. The agreement that made it necessary remains.");
+    notes.push("Your Case 05 assistance reached Subject 000. The agreement remains.");
   }
   if (state.finalDecision === "walk" && state.evidence > 0) {
-    notes.push("The records you preserved stay in the system after you leave.");
+    notes.push("The records you preserved outlast your job.");
   }
   return notes;
 }
@@ -1533,7 +1511,7 @@ function renderShiftReview() {
       el("span", { className: "review-stat__delta", text: "(" + formatDelta(end - start) + ")" })
     ]);
     if (key === "happiness") {
-      item.appendChild(el("span", { className: "review-stat__note", text: "This was the government's measurement of success. It was never a complete measurement of human well-being." }));
+      item.appendChild(el("span", { className: "review-stat__note", text: "The government's measure of success, never a full measure of well-being." }));
       item.classList.add("review-stat--happiness");
     }
     stats.appendChild(item);
@@ -1558,7 +1536,7 @@ function renderShiftReview() {
     clear(list);
     const baseline = el("li");
     baseline.appendChild(el("strong", { text: "End the foundational agreement. " }));
-    baseline.appendChild(document.createTextNode("End the confinement of Subject 000 and guarantee appropriate care, dignity, and protection."));
+    baseline.appendChild(document.createTextNode("End the confinement of Subject 000 and guarantee care, dignity, and protection."));
     list.appendChild(baseline);
     state.selectedReforms.forEach((id) => {
       const reform = REFORMS.find((r) => r.id === id);
